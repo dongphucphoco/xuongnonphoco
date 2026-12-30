@@ -3,25 +3,46 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XS7GF5EJKE"></script>
+<!-- PHOCO: cờ môi trường để KHÔNG bắn dữ liệu thật lên GA4/Google Ads/GTM/
+     Meta Pixel khi trang đang chạy ở bản demo/kiểm thử cục bộ (file://,
+     localhost, 127.0.0.1, hoặc domain khác domain chính thức) - tránh làm
+     nhiễu số liệu thật của xưởng mỗi khi có người mở bản demo để xem/kiểm
+     tra. KHÔNG xoá/đổi bất kỳ ID tag nào bên dưới - khi deploy lên đúng
+     domain chính thức (xuongnonphoco.com), toàn bộ tag chạy y nguyên như
+     trước, không khác gì so với bản gốc. -->
 <script>
+  window.PHOCO_IS_PRODUCTION_HOST = (window.location.hostname === "xuongnonphoco.com" || window.location.hostname === "www.xuongnonphoco.com");
+</script>
+<!-- Google tag (gtag.js) -->
+<script>
+if (window.PHOCO_IS_PRODUCTION_HOST) {
+  var phocoGtagScript = document.createElement("script");
+  phocoGtagScript.async = true;
+  phocoGtagScript.src = "https://www.googletagmanager.com/gtag/js?id=G-XS7GF5EJKE";
+  document.head.appendChild(phocoGtagScript);
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
   gtag('js', new Date());
   gtag('config', 'G-XS7GF5EJKE');
   gtag('config', 'AW-18410872695');
+}
 </script>
   <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>
+if (window.PHOCO_IS_PRODUCTION_HOST) {
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TTNXBV2M');</script>
+})(window,document,'script','dataLayer','GTM-TTNXBV2M');
+}
+</script>
 <!-- End Google Tag Manager -->
-  
+
 <!-- Meta Pixel Code -->
 <script>
+if (window.PHOCO_IS_PRODUCTION_HOST) {
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -32,7 +53,12 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1057577167259496');
 fbq('track', 'PageView');
+}
 </script>
+<!-- Ảnh dự phòng noscript (chỉ hiện khi khách tắt JavaScript) giữ nguyên
+     không điều kiện - đây là đoạn mã chuẩn do Meta cung cấp, không có
+     cách an toàn để kiểm tra domain khi JS đã tắt. Rủi ro rất thấp vì chỉ
+     ảnh hưởng số ít khách tắt JS hoàn toàn. -->
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1057577167259496&ev=PageView&noscript=1"
 /></noscript>
@@ -74,7 +100,7 @@ src="https://www.facebook.com/tr?id=1057577167259496&ev=PageView&noscript=1"
 <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
 <!-- Preload ảnh Hero để cải thiện tốc độ tải trang (Core Web Vitals) -->
-<link rel="preload" as="image" href="assets/images/gallery-non-ket-01.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/images/xuong-may-cong-doan-may-non.webp" fetchpriority="high">
 
 <!-- Styles -->
 <style>
@@ -101,18 +127,22 @@ src="https://www.facebook.com/tr?id=1057577167259496&ev=PageView&noscript=1"
   --color-border: #E3E8EF;
   --color-success: #1E8E3E;
   --color-error: #D93025;
+  --color-cream: #F4EFE6;
 
   --font-base: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
 
   --container-max: 1200px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
 
-  --shadow-sm: 0 2px 8px rgba(0,26,77,0.06);
-  --shadow-md: 0 8px 24px rgba(0,26,77,0.10);
-  --shadow-lg: 0 16px 48px rgba(0,26,77,0.14);
+  --shadow-sm: 0 2px 10px rgba(0,26,77,0.07);
+  --shadow-md: 0 10px 28px rgba(0,26,77,0.11);
+  --shadow-lg: 0 22px 56px rgba(0,26,77,0.16);
+  --shadow-orange: 0 14px 32px rgba(253,118,0,0.28);
 
+  --ease: cubic-bezier(.2,.7,.3,1);
   --header-h: 68px;
 }
 
@@ -148,28 +178,37 @@ section{ padding: 56px 0; }
 .section-head{
   text-align: center;
   max-width: 720px;
-  margin: 0 auto 36px;
+  margin: 0 auto 40px;
 }
 .section-eyebrow{
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-orange-dark);
   background: var(--color-orange-light);
   font-weight: 700;
-  font-size: 13px;
-  letter-spacing: .04em;
+  font-size: 12.5px;
+  letter-spacing: .06em;
   text-transform: uppercase;
-  padding: 6px 14px;
+  padding: 7px 16px 7px 12px;
   border-radius: 999px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+}
+.section-eyebrow::before{
+  content: "";
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--color-orange);
+  flex-shrink: 0;
 }
 .section-head h2{
-  font-size: clamp(24px, 4vw, 34px);
+  font-size: clamp(26px, 4vw, 38px);
   font-weight: 800;
+  letter-spacing: -.01em;
   color: var(--color-navy);
-  line-height: 1.3;
+  line-height: 1.25;
 }
 .section-head p{
-  margin-top: 12px;
+  margin-top: 14px;
   color: var(--color-text-muted);
   font-size: clamp(15.5px, 2.2vw, 17.5px);
 }
@@ -203,28 +242,28 @@ section{ padding: 56px 0; }
 /* ---------- 3. Buttons ---------- */
 .btn{
   display: inline-flex; align-items: center; justify-content: center;
-  gap: 8px;
-  padding: 14px 26px;
+  gap: 9px;
+  padding: 15px 28px;
   border-radius: 999px;
   font-weight: 700;
   font-size: 15px;
   line-height: 1;
-  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
   white-space: nowrap;
 }
-.btn:active{ transform: translateY(1px); }
+.btn:active{ transform: translateY(1px) scale(.98); }
 .btn-primary{
   background: var(--color-orange);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(253,118,0,0.30);
+  box-shadow: var(--shadow-orange);
 }
-.btn-primary:hover{ background: var(--color-orange-dark); }
+.btn-primary:hover{ background: var(--color-orange-dark); transform: translateY(-2px); box-shadow: 0 18px 36px rgba(253,118,0,0.36); }
 .btn-outline{
   background: transparent;
   color: var(--color-navy);
   border: 2px solid var(--color-navy);
 }
-.btn-outline:hover{ background: var(--color-navy); color: #fff; }
+.btn-outline:hover{ background: var(--color-navy); color: #fff; transform: translateY(-2px); }
 .btn-outline-light{
   background: transparent;
   color: #fff;
@@ -303,57 +342,96 @@ section{ padding: 56px 0; }
 
 /* ---------- 5. Hero ---------- */
 .hero{
-  background: linear-gradient(160deg, var(--color-navy) 0%, var(--color-navy-dark) 100%);
+  background:
+    radial-gradient(circle at 18% 112%, rgba(253,118,0,0.16), transparent 55%),
+    linear-gradient(160deg, var(--color-navy) 0%, var(--color-navy-dark) 100%);
   color: #fff;
-  padding: 52px 0 60px;
+  padding: 48px 0 76px;
   position: relative;
   overflow: hidden;
+}
+.hero::before{
+  content: "";
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.6), transparent 70%);
+          mask-image: linear-gradient(180deg, rgba(0,0,0,.6), transparent 70%);
+  pointer-events: none;
 }
 .hero::after{
   content: "";
   position: absolute; right: -120px; top: -120px;
-  width: 360px; height: 360px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(253,118,0,0.35), transparent 70%);
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(253,118,0,0.32), transparent 70%);
 }
 .hero .container{
   position: relative; z-index: 1;
-  display: flex; flex-direction: column; gap: 34px;
+  display: flex; flex-direction: column; gap: 40px;
 }
 .hero-copy{ max-width: 640px; }
 .hero-eyebrow{
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 9px;
   background: rgba(255,255,255,0.12);
   border: 1px solid rgba(255,255,255,0.25);
-  padding: 7px 16px; border-radius: 999px;
+  padding: 8px 18px 8px 14px; border-radius: 999px;
   font-size: 13px; font-weight: 700; letter-spacing: .02em;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+}
+.hero-eyebrow::before{
+  content: "";
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--color-orange);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(253,118,0,0.25);
 }
 .hero h1{
-  font-size: clamp(28px, 5vw, 46px);
+  font-size: clamp(30px, 5vw, 50px);
   font-weight: 800;
-  line-height: 1.22;
-  margin-bottom: 18px;
+  letter-spacing: -.01em;
+  line-height: 1.18;
+  margin-bottom: 20px;
 }
 .hero h1 .accent{ color: var(--color-orange); }
 .hero p.lead{
   font-size: clamp(16px, 2vw, 18px);
-  color: rgba(255,255,255,0.85);
+  color: rgba(255,255,255,0.82);
   max-width: 560px;
-  margin-bottom: 28px;
+  margin-bottom: 30px;
 }
-.hero-ctas{ display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-ctas{ display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 20px; }
 .hero-ctas .btn-primary{
-  padding: 17px 32px;
+  padding: 18px 34px;
   font-size: 16px;
-  box-shadow: 0 10px 28px rgba(253,118,0,0.42);
+  box-shadow: 0 14px 32px rgba(253,118,0,0.42);
 }
+.hero-ctas .btn-primary:hover{ box-shadow: 0 20px 40px rgba(253,118,0,0.48); }
+.hero-stats{
+  display: flex; flex-wrap: wrap; gap: 10px 22px;
+  font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.78);
+}
+.hero-stats li{ display: flex; align-items: center; gap: 8px; }
+.hero-stats strong{ color: #fff; font-weight: 800; }
+.hero-stats svg{ color: var(--color-orange); flex-shrink: 0; }
 .hero-media{
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
   max-height: 420px;
+  position: relative;
 }
 .hero-media img{ width: 100%; height: 100%; object-fit: cover; }
+/* Stacked-card depth effect behind the hero photo */
+.hero-media-frame{ position: relative; }
+.hero-media-frame::before{
+  content: "";
+  position: absolute; inset: 18px -14px -14px 18px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, var(--color-orange) 0%, var(--color-orange-dark) 100%);
+  z-index: 0;
+  opacity: .9;
+}
+.hero-media-frame .hero-media{ position: relative; z-index: 1; }
 
 /* Trust bar */
 .trust-bar{
@@ -448,74 +526,180 @@ section{ padding: 56px 0; }
 
 /* ---------- 8. Product categories (catalog-style cards) ---------- */
 .product-grid{
-  display: grid; grid-template-columns: 1fr; gap: 22px;
+  display: grid; grid-template-columns: 1fr; gap: 26px;
 }
 .product-card{
   background: #fff;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
   display: flex; flex-direction: column;
   cursor: pointer;
 }
+.product-card{
+  transform: perspective(900px) rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg)) scale(var(--tiltScale,1)) translateY(var(--liftY,0px));
+}
+/* .reveal.is-visible{transform:none} has higher specificity (0,2,0) than
+   .product-card alone (0,1,0) and would override the tilt once revealed -
+   repeat the selector with .reveal so source order (this is later) wins. */
+.product-card.reveal{
+  transform: perspective(900px) rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg)) scale(var(--tiltScale,1)) translateY(var(--liftY,0px));
+}
 .product-card:hover{
-  transform: scale(1.03);
-  box-shadow: var(--shadow-md);
+  --tiltScale: 1.02;
+  --liftY: -6px;
+  box-shadow: var(--shadow-lg);
   border-color: var(--color-navy-light);
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse){
+  .product-card{ transform: none !important; }
+}
+
+/* ---------- Hành trình sản xuất (scrollytelling nhẹ, không WebGL) ---------- */
+.story-section{ padding: 72px 0; }
+.story-scroll{ display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-top: 36px; }
+.story-sticky{ position: sticky; top: calc(var(--header-h) + 24px); align-self: start; }
+.story-media{ position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4/3; background: var(--color-bg-navy-soft); }
+.story-media img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+.story-media img.is-active{ opacity: 1; }
+.story-steps{ display: flex; flex-direction: column; gap: 24px; padding: 4px 0; }
+.story-step{ padding: 26px; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-bg); transition: border-color .2s ease, box-shadow .2s ease; }
+.story-step.is-current{ border-color: var(--color-orange); box-shadow: var(--shadow-md); }
+.story-step .step-num{ display: inline-block; font-weight: 800; color: var(--color-orange); font-size: 1.05rem; margin-bottom: 6px; }
+.story-step h3{ margin: 0 0 6px; }
+.story-step p{ margin: 0; color: var(--color-text-muted); }
+.story-step-img{ display: none; }
+@media (max-width: 860px){
+  .story-scroll{ grid-template-columns: 1fr; }
+  /* KHÔNG dùng position:static ở đây: ảnh sticky sẽ cuộn mất khỏi màn
+     hình trước khi khách đọc đến các bước sau ("Khóa sau", "Vành & đường
+     may"...). Thay vào đó ẩn hẳn khối ảnh sticky dùng chung trên mobile,
+     và mỗi bước tự có ảnh riêng ngay trong thẻ của nó. */
+  .story-sticky{ display: none; }
+  .story-step-img{
+    display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover;
+    border-radius: var(--radius-md); margin-bottom: 14px;
+  }
+}
+/* Ảnh đầu tiên luôn hiện sẵn bằng CSS (không chờ JS bật is-active) -
+   phòng khi JS lỗi hoặc chưa kịp chạy, người dùng vẫn thấy ảnh thật
+   thay vì khung trống. */
+.story-media img:first-of-type{ opacity: 1; }
+
+/* ---------- Mục gấp gọn (nội dung phụ, giữ id cũ cho liên kết neo) ---------- */
+.section-fold{ padding: 0; border-top: 1px solid var(--color-border); }
+.section-fold + .section-fold{ border-top: none; }
+.fold-summary{
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  max-width: var(--container-max); margin: 0 auto; padding: 24px 24px;
+  cursor: pointer; list-style: none; color: var(--color-navy);
+}
+.fold-summary::-webkit-details-marker{ display: none; }
+.fold-summary-text{ display: flex; flex-direction: column; gap: 4px; }
+.fold-summary-eyebrow{
+  font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--color-orange-dark);
+}
+.fold-summary-title{ font-size: 17px; font-weight: 800; }
+.fold-summary-teaser{ font-size: 13.5px; color: var(--color-text-muted); }
+.fold-summary-chevron{ flex-shrink: 0; color: var(--color-text-muted); transition: transform .2s ease; }
+.section-fold[open] > .fold-summary .fold-summary-chevron{ transform: rotate(180deg); }
+.fold-body{ padding: 0 0 56px; }
+.fold-body > .container + .container{ margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--color-border); }
+@media (max-width: 600px){
+  .fold-summary{ padding: 18px; gap: 10px; }
+  .fold-summary-title{ font-size: 15.5px; }
+}
+
+/* ---------- Giảm chuyển động khi người dùng bật "prefers-reduced-motion" ---------- */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Năng lực sản xuất (placeholder, chờ gắn hồ sơ năng lực) ---------- */
+.capability-section{ padding: 56px 0; }
+.capability-section .process-photos{ margin-bottom: 28px; }
+.capability-box{ display: grid; grid-template-columns: repeat(3,1fr) auto; gap: 24px; align-items: center; background: var(--color-bg-navy-soft); border-radius: var(--radius-lg); padding: 32px; }
+.capability-stat{ text-align: center; }
+.capability-stat strong{ display: block; font-size: 1.6rem; color: var(--color-navy); }
+.capability-stat span{ font-size: 13.5px; color: var(--color-text-muted); }
+.capability-cta{ text-align: center; }
+.capability-cta .btn[aria-disabled="true"]{ opacity: .55; pointer-events: none; }
+.capability-cta small{ display: block; margin-top: 8px; color: var(--color-text-muted); font-size: 12.5px; }
+@media (max-width: 860px){
+  .capability-box{ grid-template-columns: 1fr 1fr; }
+  .capability-cta{ grid-column: 1 / -1; }
+}
+.hsnl-embed{ margin-top: 28px; max-width: 760px; margin-left:auto; margin-right:auto; }
+.hsnl-embed-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+.hsnl-embed-head h3{ font-size: 18px; color: var(--color-navy); margin:0; }
+.hsnl-embed-head a{ font-size: 13.5px; font-weight:700; color: var(--color-orange-dark); text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+.hsnl-embed-links{ display:flex; gap:16px; flex-wrap:wrap; }
+.capability-cta{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+.capability-cta > div{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.hsnl-embed-head a:hover{ text-decoration:underline; }
+.hsnl-embed-frame{
+  position:relative; width:100%; aspect-ratio: 4/3;
+  border-radius: var(--radius-lg); overflow:hidden;
+  box-shadow: var(--shadow-md); background: var(--color-bg-alt);
+}
+.hsnl-embed-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+@media (max-width: 640px){
+  .hsnl-embed-frame{ aspect-ratio: 3/4; }
 }
 .product-card .product-img{
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--color-bg-alt);
-  border-radius: 14px 14px 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  position: relative;
 }
+.product-card .product-img::after{
+  content: "";
+  position: absolute; inset: auto 0 0 0; height: 46%;
+  background: linear-gradient(0deg, rgba(0,26,77,0.42), transparent);
+  opacity: 0; transition: opacity .3s var(--ease);
+}
+.product-card:hover .product-img::after{ opacity: 1; }
 .product-card .product-img img{
   width: 100%; height: 100%; object-fit: cover;
-  transition: transform .4s ease;
+  transition: transform .45s var(--ease);
 }
-.product-card:hover .product-img img{ transform: scale(1.03); }
-.product-card .product-body{ padding: 22px 20px 24px; flex: 1; display: flex; flex-direction: column; }
+.product-card:hover .product-img img{ transform: scale(1.06); }
+.product-card .product-body{ padding: 22px 22px 22px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .product-card h3{
-  font-size: clamp(18px, 2.4vw, 21px);
+  font-size: clamp(17.5px, 2.4vw, 20px);
   font-weight: 800;
   letter-spacing: .01em;
-  text-transform: uppercase;
   color: var(--color-navy);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
-.product-card p{ font-size: 15.5px; color: var(--color-text-muted); flex: 1; margin-bottom: 14px; }
+.product-card p{ font-size: 15px; color: var(--color-text-muted); flex: 1; margin-bottom: 16px; }
 .product-cta{
-  align-self: flex-start;
-  display: inline-flex; align-items: center; gap: 6px;
-  font-weight: 700; font-size: 14.5px;
+  align-self: stretch;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-weight: 700; font-size: 14px;
   color: var(--color-orange-dark);
-  padding: 0;
-  transition: gap .2s ease, color .2s ease;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  transition: color .2s ease;
 }
-.product-card:hover .product-cta{ gap: 11px; color: var(--color-orange); }
-
-/* Khóa chỉnh size mini strip */
-.lock-strip{ margin-top: 44px; }
-.lock-strip h3{
-  text-align: center; color: var(--color-navy);
-  font-size: clamp(17px, 2.4vw, 19px); font-weight: 700; margin-bottom: 20px;
+.product-cta span[aria-hidden]{
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--color-orange-light);
+  color: var(--color-orange-dark);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
 }
-.lock-grid{
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-  max-width: 640px; margin: 0 auto;
-}
-.lock-card{
-  text-align: center; background: #fff;
-  border: 1px solid var(--color-border); border-radius: var(--radius-md);
-  overflow: hidden; box-shadow: var(--shadow-sm);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-.lock-card:hover{ transform: scale(1.03); box-shadow: var(--shadow-md); }
-.lock-card .product-img{ aspect-ratio: 3/4; overflow: hidden; background: var(--color-bg-alt); }
-.lock-card .product-img img{ width: 100%; height: 100%; object-fit: cover; }
-.lock-card figcaption{ padding: 10px; font-size: 14.5px; font-weight: 700; color: var(--color-navy); }
+.product-card:hover .product-cta{ color: var(--color-navy); }
+.product-card:hover .product-cta span[aria-hidden]{ background: var(--color-orange); color: #fff; transform: translateX(3px); }
 
 /* ---------- 9. Materials table ---------- */
 .table-scroll{
@@ -585,48 +769,26 @@ section{ padding: 56px 0; }
   .needs-table{ display: none; }
 }
 
-/* Color showcase image: sized by its own real intrinsic ratio,
-   never stretched, regardless of what width/height a browser
-   might otherwise infer. */
-.color-showcase{
+/* Màu sắc & kho vải: gộp thành 1 lưới ảnh gọn thay vì xếp chồng
+   3 khối riêng (bảng màu / cờ đỏ sao vàng / kho vải) như trước. */
+.color-fabric-strip{
   margin-top: 40px;
   text-align: center;
 }
-.color-showcase h3{
+.color-fabric-strip h3{
   color: var(--color-navy);
   font-size: 18px;
   font-weight: 700;
   margin-bottom: 16px;
 }
-.color-showcase-frame{
-  max-width: 480px;
-  margin: 0 auto;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  background: var(--color-bg-alt);
-}
-.color-showcase-frame img{
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-}
-.color-showcase-note{
-  max-width: 640px;
-  margin: 18px auto 0;
-  font-size: 15px;
-  color: var(--color-text-muted);
-}
-.flag-showcase{
+.color-fabric-grid{
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  max-width: 480px;
-  margin: 22px auto 0;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 820px;
+  margin: 0 auto;
 }
-.flag-showcase-item{
+.color-fabric-card{
   background: #fff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -634,28 +796,18 @@ section{ padding: 56px 0; }
   box-shadow: var(--shadow-sm);
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.flag-showcase-item:hover{ transform: scale(1.03); box-shadow: var(--shadow-md); }
-.flag-showcase-item img{ width: 100%; height: auto; display: block; aspect-ratio: 3/4; object-fit: cover; }
-.flag-showcase-item figcaption{ padding: 10px; font-size: 13.5px; font-weight: 600; color: var(--color-navy); }
-
-.fabric-stock{
-  margin-top: 40px;
-  text-align: center;
-}
-.fabric-stock img{
-  display: block;
-  width: 100%;
-  max-width: 720px;
-  height: auto;
-  margin: 0 auto;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-.fabric-stock p{
-  max-width: 560px;
+.color-fabric-card:hover{ transform: scale(1.03); box-shadow: var(--shadow-md); }
+.color-fabric-card .product-img{ aspect-ratio: 3/4; overflow: hidden; background: var(--color-bg-alt); }
+.color-fabric-card .product-img img{ width: 100%; height: 100%; object-fit: cover; }
+.color-fabric-card figcaption{ padding: 8px 6px; font-size: 12px; font-weight: 600; color: var(--color-navy); line-height: 1.3; }
+.color-fabric-note{
+  max-width: 640px;
   margin: 16px auto 0;
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--color-text-muted);
+}
+@media (max-width: 560px){
+  .color-fabric-grid{ grid-template-columns: repeat(2, 1fr); max-width: 340px; }
 }
 
 /* ---------- 10. Print/embroidery: kỹ thuật logo ---------- */
@@ -699,6 +851,7 @@ section{ padding: 56px 0; }
   padding: 28px 20px;
 }
 .technique-card-cta .usp-icon{ color: var(--color-navy); margin-bottom: 6px; }
+.usp-icon.usp-icon-zalo{ background: #0068FF; color: #fff; }
 .technique-card-cta p{ margin-bottom: 14px; }
 .technique-card-cta .btn{ margin-top: 6px; }
 
@@ -873,15 +1026,20 @@ section{ padding: 56px 0; }
 
 /* ---------- 13. Pricing ---------- */
 .pricing-section{
-  background: linear-gradient(160deg, var(--color-navy) 0%, var(--color-navy-dark) 100%);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(253,118,0,0.18), transparent 55%),
+    linear-gradient(160deg, var(--color-navy) 0%, var(--color-navy-dark) 100%);
   color: #fff;
-  border-radius: var(--radius-lg);
-  padding: 52px 28px;
-  text-align: center;
+  border-radius: var(--radius-xl);
+  padding: 48px;
+  display: grid; grid-template-columns: 1fr; gap: 36px;
+  align-items: center;
 }
 .pricing-section .section-eyebrow{ background: rgba(255,255,255,0.15); color: #fff; }
+.pricing-main{ text-align: center; }
+.pricing-ctas{ display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .price-highlight{
-  font-size: clamp(26px, 5vw, 40px);
+  font-size: clamp(26px, 5vw, 38px);
   font-weight: 800;
   color: #fff;
   line-height: 1.25;
@@ -891,7 +1049,29 @@ section{ padding: 56px 0; }
 .pricing-section .price-note{
   color: rgba(255,255,255,0.75);
   font-size: 15.5px;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
+}
+.pricing-checklist{
+  display: flex; flex-direction: column; gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+}
+.pricing-checklist li{
+  display: flex; align-items: center; gap: 12px;
+  font-weight: 600; font-size: 15px;
+  color: rgba(255,255,255,0.92);
+}
+.pricing-checklist svg{
+  flex-shrink: 0;
+  width: 30px; height: 30px; padding: 7px; border-radius: 50%;
+  background: rgba(253,118,0,0.18);
+  color: var(--color-orange);
+}
+@media (min-width: 768px){
+  .pricing-section{ grid-template-columns: 1.2fr 1fr; padding: 52px 56px; text-align: left; }
+  .pricing-main{ text-align: left; }
+  .pricing-ctas{ justify-content: flex-start; }
+  .pricing-checklist{ padding-top: 0; padding-left: 40px; border-top: none; border-left: 1px solid rgba(255,255,255,0.18); }
 }
 
 /* ---------- 13b. Final CTA ---------- */
@@ -931,18 +1111,56 @@ section{ padding: 56px 0; }
 
 /* ---------- 14. Gallery ---------- */
 .gallery-grid{
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 16px;
+}
+.gallery-filters{
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 22px 0 22px;
+}
+.gallery-filter-btn{
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  color: var(--color-text-muted);
+  font-size: 14px; font-weight: 600;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.gallery-filter-btn:hover{ border-color: var(--color-navy); }
+.gallery-filter-btn[aria-pressed="true"]{
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #fff;
 }
 .gallery-item{
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 4/3;
-  background: var(--color-bg-alt);
+  display: block; width: 100%; text-align: left;
+  position: relative; min-width: 0;
+  font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35;
+  color: var(--color-navy);
   cursor: zoom-in;
-  position: relative;
 }
-.gallery-item img{ width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
-.gallery-item:hover img{ transform: scale(1.03); }
+.gallery-item[hidden]{ display: none; }
+.gallery-item-media{ position: relative; overflow: hidden; display: block; border-radius: var(--radius-md); background: var(--color-bg-alt); margin-bottom: 14px; }
+.gallery-item-media img{ width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; border-radius: var(--radius-md); transition: transform .3s ease; }
+.gallery-item:hover .gallery-item-media img{ transform: translateY(-5px); }
+.gallery-item-arrow{
+  float: right;
+  display: inline-grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--color-border);
+  font-size: 17px; font-weight: 400;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.gallery-item:hover .gallery-item-arrow{ background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+.gallery-item-cat{ display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--color-text-muted); margin-top: 3px; }
+/* Watermark "PHOCO - xuongnonphoco.com" đã được ghim thẳng vào từng ảnh
+   (pixel-level, không thể gỡ bằng CSS) khi xử lý ảnh - KHÔNG chồng thêm
+   lớp watermark CSS ở đây nữa, tránh bị đóng dấu 2 lần (ảnh phóng to
+   nhìn lem/nhòe). Xem _private_originals/images/ nếu cần bản gốc chưa
+   đóng dấu. */
+
+.gallery-more-wrap{ display: flex; justify-content: center; margin-top: 30px; }
+.gallery-more-btn[hidden]{ display: none; }
 
 .lightbox{
   position: fixed; inset: 0; z-index: 200;
@@ -952,6 +1170,8 @@ section{ padding: 56px 0; }
 }
 .lightbox.is-open{ display: flex; }
 .lightbox img{ max-width: 100%; max-height: 86vh; border-radius: var(--radius-sm); }
+.lightbox-media{ position: relative; display: inline-block; line-height: 0; }
+/* Không chồng thêm watermark CSS ở đây - ảnh đã có watermark ghim pixel sẵn (xem ghi chú ở .gallery-item-cat). */
 .lightbox-close{
   position: absolute; top: 18px; right: 18px;
   width: 44px; height: 44px; border-radius: 50%;
@@ -960,8 +1180,45 @@ section{ padding: 56px 0; }
   font-size: 22px;
 }
 .lightbox-caption{
-  position: absolute; bottom: 24px; left: 0; right: 0;
-  text-align: center; color: rgba(255,255,255,0.8); font-size: 14px;
+  position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%);
+  width: min(92vw, 640px);
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-md);
+}
+.lightbox-caption:has(.lightbox-caption-text:empty) .lightbox-caption-text{ display: none; }
+.lightbox-caption-text{
+  color: var(--color-navy); font-weight: 700; font-size: 15px; line-height: 1.3;
+}
+.lightbox-detail-code{
+  font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--color-text-muted);
+  background: var(--color-bg-navy-soft); padding: 4px 10px; border-radius: 999px;
+}
+.lightbox-detail-code[hidden]{ display: none; }
+.lightbox-actions{ display: flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap; }
+.lightbox-quote-btn{
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  background: var(--color-orange); color: #fff; font-weight: 700; font-size: 14px;
+  padding: 11px 20px; border-radius: 999px;
+  transition: background .15s ease, transform .15s ease;
+}
+.lightbox-quote-btn:hover{ background: var(--color-orange-dark); transform: translateY(-1px); }
+.lightbox-quote-btn[hidden]{ display: none; }
+.lightbox-zalo-btn{
+  display: inline-flex; align-items: center; white-space: nowrap;
+  background: transparent; color: #fff; font-weight: 700; font-size: 14px;
+  padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.5);
+  transition: background .15s ease, border-color .15s ease;
+}
+.lightbox-zalo-btn:hover{ background: rgba(255,255,255,0.12); border-color: #fff; }
+.lightbox-zalo-btn[hidden]{ display: none; }
+@media (max-width: 480px){
+  .lightbox-caption{ padding: 12px; gap: 10px; }
+  .lightbox-caption-text{ font-size: 13px; }
+  .lightbox-quote-btn{ padding: 10px 16px; font-size: 13px; }
 }
 .lightbox-nav{
   position: absolute; top: 50%; transform: translateY(-50%);
@@ -978,6 +1235,136 @@ section{ padding: 56px 0; }
   .lightbox-nav{ width: 40px; height: 40px; }
   .lightbox-prev{ left: 6px; }
   .lightbox-next{ right: 6px; }
+}
+
+/* ---------- 14b. Dialog "Yêu cầu báo giá" (mở từ ảnh trong lightbox) ---------- */
+.quote-request{
+  border: none; padding: 0;
+  width: min(92vw, 640px);
+  max-height: 90vh;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+/* Bố cục flex theo cột CHỈ khi dialog đang mở ([open]) - phần ảnh +
+   phần form (cuộn được) chiếm phần còn lại, còn khối trạng thái + 2 nút
+   hành động LUÔN cố định ở đáy dialog, không bao giờ bị cuộn khuất khỏi
+   tầm nhìn/tầm bấm (tránh lỗi "không bấm gửi được" khi form dài hơn màn
+   hình). Phải giới hạn trong [open]: nếu đặt display:flex thẳng trên
+   .quote-request (không có [open]) thì sẽ đè mất display:none mặc định
+   của trình duyệt khi dialog đã đóng, khiến dialog vẫn hiện trên màn
+   hình dù đã gọi .close(). */
+.quote-request[open]{
+  display: flex;
+  flex-direction: column;
+}
+.quote-request::backdrop{ background: rgba(10,14,20,0.62); backdrop-filter: blur(2px); }
+.quote-request-close{
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: #fff; color: var(--color-navy);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; box-shadow: var(--shadow-md);
+}
+.quote-request-media{ position: relative; background: var(--color-bg-alt); flex-shrink: 0; }
+.quote-request-media img{ width: 100%; aspect-ratio: 2.3/1; height: auto; object-fit: cover; display: block; }
+.quote-request-media-fade{
+  position: absolute; left: 0; right: 0; bottom: 0; height: 78%;
+  background: linear-gradient(to top, rgba(0,16,42,0.86) 0%, rgba(0,16,42,0.5) 55%, rgba(0,16,42,0) 100%);
+  pointer-events: none;
+}
+.quote-request-media-tag{
+  position: absolute; left: 20px; right: 20px; bottom: 14px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.quote-request-media-eyebrow{
+  color: rgba(255,255,255,0.85); font-size: 11.5px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+.quote-request-media-name{
+  color: #fff; font-size: 19px; font-weight: 800; line-height: 1.25;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.55);
+}
+.quote-request-body{
+  padding: 20px 24px 18px;
+  overflow-y: auto;
+  /* flex:1 + min-height:0 để khối này co giãn chiếm phần còn lại của
+     dialog và tự cuộn nội bộ, thay vì ép theo 1 con số vh cố định dễ
+     lệch với footer khi nội dung ảnh/form thay đổi chiều cao. */
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.quote-request-body h3{ font-size: 21px; font-weight: 800; color: var(--color-navy); margin-bottom: 6px; }
+.quote-request-hint{ color: var(--color-text-muted); font-size: 14px; margin-bottom: 18px; line-height: 1.5; }
+.quote-request-subhead{
+  font-size: 12px; font-weight: 800; color: var(--color-orange-dark);
+  letter-spacing: .05em; text-transform: uppercase; margin: 0 0 10px;
+}
+.quote-request-body .form-row + .quote-request-subhead,
+.quote-request-body .form-group + .quote-request-subhead{ margin-top: 4px; }
+.quote-request-body .form-group{ margin-bottom: 14px; }
+.quote-request-status{ font-size: 13px; color: var(--color-navy); margin-bottom: 0; min-height: 0; display: none; line-height: 1.5; }
+.quote-request-status.is-visible{ display: block; margin-bottom: 12px; }
+.quote-request-status.status-error{ color: var(--color-error); }
+.quote-request-status.status-success{ color: var(--color-success); }
+.quote-request-footer{
+  flex-shrink: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--color-border);
+  background: #fff;
+}
+.quote-request-actions{ display: flex; gap: 12px; flex-wrap: wrap; }
+.quote-request-actions .btn{ flex: 1 1 200px; }
+.btn-zalo{ background: #0068FF; color: #fff; }
+.btn-zalo:hover{ background: #0052cc; transform: translateY(-2px); }
+@media (max-width: 480px){
+  .quote-request-body{ padding: 18px 16px 14px; }
+  .quote-request-footer{ padding: 12px 16px; }
+  .quote-request-actions{ flex-direction: column; }
+  .quote-request-actions .btn{ flex: 1 1 auto; }
+}
+
+/* ---------- 14c. Mục lục cuộn bên trái (kiểu ladipage.vn) ----------
+   Bọc trong 1 thẻ nổi riêng (nền trắng + bo góc + đổ bóng) thay vì để
+   các gạch/số trôi tự do trên nền trang — để không bị nhìn nhầm thành
+   một phần của nội dung cạnh bên (vd. dính vào thẻ ảnh đầu tiên của
+   lưới sản phẩm) khi vị trí cuộn trùng hàng. Chỉ hiện khi màn hình đủ
+   rộng để có khoảng trống an toàn bên ngoài khung .container (1200px),
+   tránh đè lên nội dung ở các màn hình vừa. */
+.scroll-toc{
+  position: fixed; left: 24px; top: 50%; transform: translateY(-50%) translateX(-14px);
+  z-index: 90;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 18px 16px;
+  display: flex; flex-direction: column; gap: 13px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.scroll-toc.is-visible{ opacity: 1; pointer-events: auto; transform: translateY(-50%) translateX(0); }
+.scroll-toc a{
+  position: relative;
+  display: flex; align-items: center; gap: 9px;
+  color: var(--color-text-muted);
+}
+.scroll-toc-num{ font-size: 11.5px; font-weight: 800; letter-spacing: .02em; width: 16px; }
+.scroll-toc-bar{ width: 16px; height: 2px; background: var(--color-border); border-radius: 2px; transition: width .25s ease, background .25s ease; }
+.scroll-toc-label{
+  position: absolute; left: 100%; margin-left: 12px; white-space: nowrap;
+  font-size: 13px; font-weight: 700; color: var(--color-navy);
+  background: #fff; padding: 5px 12px; border-radius: 999px; box-shadow: var(--shadow-md);
+  opacity: 0; transform: translateX(-6px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+.scroll-toc a:hover .scroll-toc-label{ opacity: 1; transform: translateX(0); }
+.scroll-toc a:hover .scroll-toc-num{ color: var(--color-navy); }
+.scroll-toc a.is-active .scroll-toc-num{ color: var(--color-navy); }
+.scroll-toc a.is-active .scroll-toc-bar{ width: 28px; background: var(--color-orange); }
+@media (max-width: 1480px){
+  .scroll-toc{ display: none; }
 }
 
 /* ---------- 15. FAQ ---------- */
@@ -1050,8 +1437,9 @@ section{ padding: 56px 0; }
 /* ---------- 16. Contact / Form ---------- */
 .contact-section{ background: var(--color-bg); }
 .contact-wrap{
-  display: grid; grid-template-columns: 1fr; gap: 32px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px;
 }
+.contact-wrap > *{ min-width: 0; }
 .contact-info{
   background: var(--color-navy);
   color: #fff;
@@ -1063,6 +1451,12 @@ section{ padding: 56px 0; }
 .contact-info li{ display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
 .contact-info li svg{ flex-shrink: 0; color: var(--color-orange); margin-top: 2px; }
 .contact-info .hours{ color: rgba(255,255,255,0.75); font-size: 13.5px; }
+.contact-address-blocks{ display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+.contact-address-block{ display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+.contact-address-block svg{ flex-shrink: 0; color: var(--color-orange); margin-top: 2px; }
+.contact-address-block strong{ font-weight: 800; }
+.contact-map-link{ display: inline-block; margin-top: 4px; color: var(--color-orange); font-size: 13.5px; font-weight: 700; }
+.contact-map-link:hover{ text-decoration: underline; }
 
 .form-card{
   background: #fff;
@@ -1082,6 +1476,7 @@ section{ padding: 56px 0; }
   display: block; font-weight: 600; font-size: 14px; color: var(--color-text); margin-bottom: 7px;
 }
 .form-group .required{ color: var(--color-error); }
+.form-group .optional-hint{ color: var(--color-text-muted); font-weight: 400; font-size: 12.5px; }
 .form-group input, .form-group select, .form-group textarea{
   width: 100%;
   padding: 12px 14px;
@@ -1120,6 +1515,8 @@ section{ padding: 56px 0; }
 .form-status.status-success{ background: #E6F6EA; color: var(--color-success); }
 .form-status.status-error{ background: #FCE8E6; color: var(--color-error); }
 .form-status.status-loading{ background: var(--color-bg-navy-soft); color: var(--color-navy); }
+.form-status.status-unverified{ background: #FFF4E0; color: #8A5A00; }
+.form-status.status-unverified a{ color: #8A5A00; text-decoration: underline; font-weight: 700; }
 
 .spinner{
   width: 16px; height: 16px;
@@ -1167,6 +1564,8 @@ section{ padding: 56px 0; }
 .footer-col a:hover{ color: #fff; }
 .footer-contact li{ display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
 .footer-contact svg{ flex-shrink: 0; color: var(--color-orange); margin-top: 2px; }
+.footer-contact strong{ color: #fff; font-weight: 700; }
+.footer-map-link{ display: inline-block; margin-left: 4px; color: var(--color-orange) !important; font-weight: 700; }
 .footer-bottom{
   padding-top: 20px;
   display: flex; flex-direction: column; gap: 8px;
@@ -1278,12 +1677,24 @@ section{ padding: 56px 0; }
   .form-row{ grid-template-columns: 1fr 1fr; }
 }
 
+@media (max-width: 767px){
+  .hero{ padding: 32px 0 56px; }
+  .hero .container{ gap: 20px; }
+  .hero-eyebrow{ margin-bottom: 12px; padding: 6px 14px 6px 12px; }
+  .hero h1{ margin-bottom: 12px; }
+  .hero-price-strip{ margin-bottom: 8px; }
+  .hero p.lead{ margin-bottom: 18px; }
+  .hero-ctas{ margin-bottom: 0; gap: 10px; }
+  .hero-stats{ display: none; }
+}
+
 @media (min-width: 768px){
   section{ padding: 72px 0; }
+  #gioi-thieu, #vi-sao-chon-phoco, #quy-trinh, #danh-gia, #tac-gia{ padding: 44px 0; }
   .hero{ padding: 64px 0 76px; }
   .trust-bar ul{ flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 24px 28px; }
   .hero-ctas{ flex-wrap: wrap; }
-  .contact-wrap{ grid-template-columns: 0.85fr 1.15fr; }
+  .contact-wrap{ grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
   .author-card{ flex-direction: row; align-items: flex-start; text-align: left; padding: 28px; }
   .author-card-media{ width: 150px; margin: 0; }
   .author-card-body{ text-align: left; }
@@ -1298,8 +1709,9 @@ section{ padding: 56px 0; }
   .mobile-nav{ display: none !important; }
 
   .hero .container{ flex-direction: row; align-items: center; }
-  .hero-copy{ flex: 0 0 45%; max-width: 45%; }
-  .hero-media{ flex: 0 0 52%; max-width: 52%; max-height: 520px; }
+  .hero-copy{ flex: 0 0 44%; max-width: 44%; }
+  .hero-media-frame{ flex: 0 0 48%; max-width: 48%; margin-left: auto; }
+  .hero-media{ max-height: 520px; }
 
   .product-grid{ grid-template-columns: repeat(4, 1fr); }
   .persona-grid{ grid-template-columns: repeat(3, 1fr); }
@@ -1426,7 +1838,7 @@ section{ padding: 56px 0; }
   "image": "https://xuongnonphoco.com/assets/images/logo-phoco.png",
   "taxID": "3703492907",
   "telephone": "+84346868047",
-  "email": "lienhe.phoco02@gmail.com",
+  "email": "lienhe.phoco@gmail.com",
   "priceRange": "15.000₫ - 50.000₫",
   "address": {
     "@type": "PostalAddress",
@@ -1590,7 +2002,7 @@ section{ padding: 56px 0; }
   "image": "https://xuongnonphoco.com/assets/images/tac-gia-truong-huu-tien.webp"
 }
 </script>
-<script src="/_rum/beacon.js" data-osh-rum data-z="6a8d1bd77022ea249fcfc249" async></script><script src="/_osh-cs/widget.js" data-osh-cs data-osh-token="6a9946bf:MDFNMUtCUlBDOFlDTTdQWjBNM1QwTUpKN1Q:544b00a872a7a68d:e0d9a5a9be6d1f136a26ced6a25e13f9ac474577f3174b1dce49f8e509be9b5c" async></script></head>
+</head>
 <body>
 <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
 
@@ -1605,8 +2017,7 @@ section{ padding: 56px 0; }
       <ul>
         <li><a href="#san-pham">Mẫu nón</a></li>
         <li><a href="#gia">Báo giá</a></li>
-        <li><a href="#gioi-thieu">Nón đồng phục</a></li>
-        <li><a href="#ky-thuat-logo">In &amp; Thêu</a></li>
+        <li><a href="#nang-luc">Hồ Sơ Năng Lực</a></li>
         <li><a href="#quy-trinh">Quy trình</a></li>
         <li><a href="#lien-he">Liên hệ</a></li>
       </ul>
@@ -1633,6 +2044,7 @@ section{ padding: 56px 0; }
   <ul>
     <li><a href="#san-pham">Mẫu nón</a></li>
     <li><a href="#gia">Báo giá</a></li>
+    <li><a href="#nang-luc">Hồ Sơ Năng Lực</a></li>
     <li><a href="#quy-trinh">Quy trình</a></li>
     <li><a href="#lien-he">Liên hệ</a></li>
   </ul>
@@ -1641,67 +2053,96 @@ section{ padding: 56px 0; }
 </nav>
 
 <main id="main-content">
-  <!-- =========== HERO (CTA 1) =========== -->
-  <section id="top" class="hero">
+<section id="top" class="hero">
     <div class="container">
       <div class="hero-copy">
         <span class="hero-eyebrow">Xưởng may trực tiếp &middot; Không qua trung gian</span>
-        <h1>Xưởng May Nón Đồng Phục In Logo Theo Yêu Cầu <span class="accent">Giá Rẻ</span></h1>
+        <h1>Xưởng May Nón Đồng Phục In Thêu Logo Theo Yêu Cầu</h1>
         <div class="hero-price-strip">
           <span class="hero-price-amount">Từ 15.000đ/cái</span>
           <span class="hero-price-sep">&middot;</span>
-          <span>Đặt từ 10 cái</span>
+          <span>Nhận từ 10 cái</span>
           <span class="hero-price-sep">&middot;</span>
-          <span>Giao 5-7 ngày</span>
-          <span class="hero-price-sep">&middot;</span>
-          <span>Giao hàng toàn quốc</span>
+          <span>Sản xuất 5-7 ngày</span>
         </div>
-        <span class="hero-price-note">Xem kho mẫu nón thực tế bên dưới</span>
-        <p class="lead">PHOCO là xưởng may nón kết, nón tai bèo, nón bucket, nón snapback đồng phục (mũ đồng phục) uy tín. Đa dạng kiểu dáng màu sắc, nhận in thêu logo theo yêu cầu cho doanh nghiệp, sự kiện, teambuilding, nhà hàng khách sạn, trường học và nhiều ngành nghề khác.</p>
+        <p class="lead">Thêu/in logo theo yêu cầu, duyệt mẫu trước khi may. Nhận đặt từ 10 cái.</p>
         <div class="hero-ctas">
-          <a href="#lien-he" class="btn btn-primary" data-fb-event="QuoteCTAClick">Nhận Báo Giá Miễn Phí</a>
-          <a href="tel:0925949595" class="btn btn-outline-light">Gọi Ngay 0925 94 95 95</a>
-          <a href="https://zalo.me/0925949595" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Chat Zalo</a>
+          <a href="#lien-he" class="btn btn-primary" data-fb-event="QuoteCTAClick">Nhận Báo Giá Ngay</a>
+          <a href="#thu-vien" class="btn btn-outline-light" data-testid="see-hats">Xem Mẫu Nón Thực Tế</a>
         </div>
+        <ul class="hero-stats">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><strong>10+</strong>&nbsp;năm kinh nghiệm sản xuất</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><strong>5.000+</strong>&nbsp;thương hiệu đã hợp tác</li>
+        </ul>
       </div>
-      <div class="hero-media hero-media-split">
-        <img src="assets/images/xuong-may-cong-doan-may-non.webp" alt="Nón kết đồng phục màu xanh navy, thêu logo mặt trước, sản xuất tại xưởng PHOCO" width="700" height="934" fetchpriority="high">
-        <div class="hero-media-proof">
-          <img src="assets/images/gallery-non-ket-01.webp" alt="Công nhân đang may nón đồng phục PHOCO tại xưởng sản xuất, ảnh thật, không qua trung gian" width="900" height="900" loading="lazy">
-          <span class="hero-media-badge">Xưởng thật &middot; Sản xuất trực tiếp</span>
+      <div class="hero-media-frame">
+        <div class="hero-media">
+          <img src="assets/images/non-ket-hao-hao-that.webp" alt="Nón kết đồng phục thêu logo Hảo Hảo, chất liệu vải kaki, ảnh thật sản xuất tại xưởng PHOCO" width="1200" height="900" fetchpriority="high" data-testid="hero-hat">
         </div>
       </div>
     </div>
   </section>
-  <!-- Trust bar -->
-  <div class="trust-bar">
-    <div class="container">
-      <ul>
-        <li>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-          Từ 15.000đ/cái
-        </li>
-        <li>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-          MOQ từ 10 cái
-        </li>
-        <li>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-          Sản xuất trực tiếp
-        </li>
-        <li>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-          Sản xuất 5-7 ngày
-        </li>
-        <li>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-          Giao hàng toàn quốc
-        </li>
-      </ul>
+
+<details class="section-fold" id="gioi-thieu">
+  <summary class="fold-summary">
+    <span class="fold-summary-text">
+      <span class="fold-summary-eyebrow">Vì sao cần nón đồng phục</span>
+      <span class="fold-summary-title">Công ty may nón đồng phục uy tín, phù hợp mọi ngành nghề</span>
+      <span class="fold-summary-teaser">Bấm để xem lý do nên dùng nón đồng phục và nón PHOCO phù hợp ngành nghề nào</span>
+    </span>
+    <svg class="fold-summary-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+  </summary>
+  <div class="fold-body">
+    <div class="container pain-point-grid">
+      <div class="pain-point-copy">
+        <div class="section-head section-head-left">
+          <span class="section-eyebrow">Vì sao cần nón đồng phục</span>
+          <h2>Công ty may nón đồng phục uy tín</h2>
+        </div>
+        <p>Nón đồng phục giúp đội ngũ trông chuyên nghiệp hơn và trở thành kênh nhận diện thương hiệu di động mỗi khi nhân viên ra ngoài làm việc hay tham gia sự kiện. Nhóm nhỏ, lớp học, sự kiện vừa và nhỏ vẫn thường khó tìm nơi nhận số lượng ít. <strong>PHOCO nhận đặt từ 10 cái</strong>, nên nhóm nhỏ vẫn có nón đồng bộ như doanh nghiệp lớn.</p>
+      </div>
+      <div class="pain-point-media">
+        <img src="assets/images/staff-portrait-1.webp" alt="Nhân sự PHOCO trong đồng phục công ty, đại diện cho đội ngũ chuyên nghiệp" width="500" height="666" loading="lazy">
+      </div>
+    </div>
+    <div class="container" id="doi-tuong">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Phù hợp nhiều ngành nghề</span>
+        <h2>Nón Đồng Phục Theo Nhu Cầu Sử Dụng</h2>
+        <p>Xem nhóm của bạn phù hợp với nhu cầu nào bên dưới</p>
+      </div>
+      <div class="persona-grid">
+        <article class="persona-card reveal">
+          <h3><span class="persona-icon" aria-hidden="true">🏢</span>Doanh nghiệp</h3>
+          <p>Nón đồng phục nhận diện nhân viên, làm quà tặng đối tác hoặc quảng bá thương hiệu khi tham gia sự kiện bên ngoài.</p>
+        </article>
+        <article class="persona-card reveal">
+          <h3><span class="persona-icon" aria-hidden="true">🎤</span>Công ty tổ chức sự kiện</h3>
+          <p>Nón đồng bộ cho hội nghị, activation, team building, dễ nhận ra đội ngũ ban tổ chức giữa đám đông.</p>
+        </article>
+        <article class="persona-card reveal">
+          <h3><span class="persona-icon" aria-hidden="true">☕</span>Nhà hàng, khách sạn, quán cà phê</h3>
+          <p>Nón bếp hoặc nón kết cho nhân viên phục vụ và bếp, vừa đồng bộ vừa gọn gàng khi làm việc.</p>
+        </article>
+        <article class="persona-card reveal">
+          <h3><span class="persona-icon" aria-hidden="true">🎓</span>Trường học, CLB, đội nhóm</h3>
+          <p>Nón đồng phục cho hoạt động ngoại khóa, hội trại, số lượng ít vẫn nhận may.</p>
+        </article>
+        <article class="persona-card reveal">
+          <h3><span class="persona-icon" aria-hidden="true">✈️</span>Công ty du lịch</h3>
+          <p>Nón phát cho đoàn khách, dễ nhận diện nhau giữa hành trình, in logo công ty lữ hành.</p>
+        </article>
+        <article class="persona-card reveal">
+          <h3><span class="persona-icon" aria-hidden="true">🏷️</span>Nhãn hàng, shop</h3>
+          <p>Nón làm merchandise mang dấu ấn thương hiệu riêng, tùy chỉnh thiết kế theo concept của shop.</p>
+        </article>
+      </div>
+      <p class="persona-note">Ngoài các nhóm trên, PHOCO vẫn nhận đặt cho đại lý quảng cáo quà tặng, công trình/nhà máy/xưởng sản xuất và các dịp lễ lớn như 30/4, 2/9 (nón cờ đỏ sao vàng). Xem thêm ở phần <a href="#faq">câu hỏi thường gặp</a> hoặc liên hệ trực tiếp để được tư vấn.</p>
     </div>
   </div>
-  <!-- =========== PRODUCTS / MẪU NÓN =========== -->
-  <section id="san-pham">
+</details>
+
+<section id="san-pham">
     <div class="container">
       <div class="section-head reveal">
         <span class="section-eyebrow">Đa dạng kiểu dáng</span>
@@ -1711,7 +2152,7 @@ section{ padding: 56px 0; }
 
       <div class="product-grid">
         <article id="non-ket" class="product-card reveal" data-lightbox data-caption="Nón kết (lưỡi trai)">
-          <div class="product-img"><img src="assets/images/non-ket-danh-muc.webp" alt="Nón kết (mũ lưỡi trai) đồng phục màu xanh navy dành cho học sinh, thêu logo trường học mặt trước" width="900" height="1201" loading="lazy"></div>
+          <div class="product-img"><img src="assets/images/non-ket-trieu-phu-that.webp" alt="Nón kết (mũ lưỡi trai) đồng phục màu đen, in logo Triệu Phú mặt trước, sản xuất thật tại xưởng PHOCO" width="900" height="1200" loading="lazy"></div>
           <div class="product-body">
             <h3>Nón Kết (Mũ Lưỡi Trai)</h3>
             <p>Phổ biến nhất, phù hợp mọi ngành nghề</p>
@@ -1720,7 +2161,7 @@ section{ padding: 56px 0; }
         </article>
 
         <article class="product-card reveal" data-lightbox data-caption="Nón bucket dáng tròn">
-          <div class="product-img"><img src="assets/images/non-bucket-danh-muc.webp" alt="Nón bucket (mũ bucket) đồng phục hai màu đen và be, thêu logo doanh nghiệp mặt trước" width="900" height="1201" loading="lazy"></div>
+          <div class="product-img"><img src="assets/images/non-bucket-davis-wool-that.webp" alt="Nón bucket đồng phục màu đen, in logo Davis Wool mặt trước, sản xuất thật tại xưởng PHOCO" width="900" height="1200" loading="lazy"></div>
           <div class="product-body">
             <h3>Nón Bucket Dáng Tròn</h3>
             <p>Ưa chuộng làm đồng phục học sinh, sinh viên</p>
@@ -1729,7 +2170,7 @@ section{ padding: 56px 0; }
         </article>
 
         <article id="non-tai-beo" class="product-card reveal" data-lightbox data-caption="Nón tai bèo vành rộng">
-          <div class="product-img"><img src="assets/images/non-tai-beo-danh-muc.webp" alt="Cơ sở may nón tai bèo đồng phục vành rộng, chất liệu dù, phù hợp du lịch ngoài trời" width="900" height="869" loading="lazy"></div>
+          <div class="product-img"><img src="assets/images/non-tai-beo-sun-group-that.webp" alt="Nón tai bèo đồng phục vành rộng hai màu navy và rêu, in logo Sun Group, sản xuất thật tại xưởng PHOCO" width="900" height="1200" loading="lazy"></div>
           <div class="product-body">
             <h3>Nón Tai Bèo Vành Rộng</h3>
             <p>Che nắng tốt, hợp du lịch, ngoài trời</p>
@@ -1773,52 +2214,238 @@ section{ padding: 56px 0; }
           </div>
         </article>
 
-        <article class="product-card reveal" data-lightbox data-caption="Nón trùm đầu bảo hộ (ảnh minh họa)">
-          <div class="product-img"><img src="assets/images/non-trum-dau-bao-ho-danh-muc.webp" alt="Nón trùm đầu bảo hộ cho công nhân xưởng may, chất liệu vải mềm thoáng" width="900" height="599" loading="lazy"></div>
+        <article class="product-card reveal" data-lightbox data-caption="Nón trùm đầu bảo hộ">
+          <div class="product-img"><img src="assets/images/non-trum-dau-luoi-that.webp" alt="Nón trùm đầu bảo hộ dạng lưới cho công nhân xưởng, sản xuất thật tại xưởng PHOCO" width="900" height="1200" loading="lazy"></div>
           <div class="product-body">
             <h3>Nón Trùm Đầu Bảo Hộ</h3>
-            <p>Dùng cho công trình, nhà máy <em>(ảnh minh họa)</em></p>
+            <p>Dùng cho công trình, nhà máy</p>
             <span class="product-cta">Xem mẫu <span aria-hidden="true">→</span></span>
           </div>
         </article>
       </div>
+    </div>
+  </section>
 
-      <!-- Khóa chỉnh size mini strip -->
-      <div class="lock-strip">
-        <h3>3 Kiểu Khóa Chỉnh Size Nón Kết</h3>
-        <div class="lock-grid">
-          <figure class="lock-card reveal">
-            <div class="product-img"><img src="assets/images/khoa-dan.webp" alt="Khóa chỉnh size dạng dán phía sau nón kết" width="500" height="667" loading="lazy"></div>
-            <figcaption>Khóa dán</figcaption>
-          </figure>
-          <figure class="lock-card reveal">
-            <div class="product-img"><img src="assets/images/khoa-xo.webp" alt="Khóa chỉnh size dạng xỏ dây phía sau nón kết" width="500" height="667" loading="lazy"></div>
-            <figcaption>Khóa xỏ</figcaption>
-          </figure>
-          <figure class="lock-card reveal">
-            <div class="product-img"><img src="assets/images/khoa-cua-so.webp" alt="Khóa chỉnh size dạng cửa sổ phía sau nón kết" width="500" height="667" loading="lazy"></div>
-            <figcaption>Khóa cửa sổ</figcaption>
-          </figure>
+<section id="thu-vien">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">In Nón Theo Yêu Cầu</span>
+        <h2>Hình Ảnh Nón Đồng Phục PHOCO Đã Sản Xuất</h2>
+        <p>Một số mẫu nón PHOCO đã thực hiện thực tế cho doanh nghiệp, nhà hàng, trường học, sự kiện và đội nhóm.</p>
+      </div>
+
+      <div class="gallery-filters" role="group" aria-label="Lọc theo loại nón">
+        <button type="button" class="gallery-filter-btn" aria-pressed="true" data-filter="all">Tất cả</button>
+        <button type="button" class="gallery-filter-btn" aria-pressed="false" data-filter="non-ket">Nón kết</button>
+        <button type="button" class="gallery-filter-btn" aria-pressed="false" data-filter="non-tai-beo">Nón tai bèo</button>
+        <button type="button" class="gallery-filter-btn" aria-pressed="false" data-filter="non-bucket">Bucket</button>
+      </div>
+
+      <div class="gallery-grid" data-testid="hat-grid">
+        <button type="button" class="gallery-item reveal" data-testid="hat-card" data-model="NK-HAOHAO" data-cat="non-ket" data-need="non-ket"><span class="gallery-item-media"><img src="assets/images/non-ket-hao-hao-that.webp" alt="Nón kết đồng phục màu hồng, thêu logo Hảo Hảo mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Hảo Hảo<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item reveal" data-testid="hat-card" data-model="TB-VOVANKIET" data-cat="non-tai-beo" data-need="non-tai-beo"><span class="gallery-item-media"><img src="assets/images/non-tai-beo-vo-van-kiet-that.webp" alt="Nón tai bèo đồng phục màu xanh lá, in logo Trường THCS và THPT Võ Văn Kiệt An Giang mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Trường Võ Văn Kiệt (An Giang)<small class="gallery-item-cat">Nón tai bèo</small></button>
+        <button type="button" class="gallery-item reveal" data-testid="hat-card" data-model="BK-DAVISWOOL" data-cat="non-bucket" data-need="non-bucket"><span class="gallery-item-media"><img src="assets/images/non-bucket-davis-wool-navy-that.webp" alt="Nón bucket đồng phục màu xanh navy, thêu logo Davis Wool mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Davis Wool<small class="gallery-item-cat">Bucket</small></button>
+        <button type="button" class="gallery-item reveal" data-testid="hat-card" data-model="NK-NITTODENKO" data-cat="non-ket" data-need="non-ket"><span class="gallery-item-media"><img src="assets/images/non-ket-nitto-denko-that.webp" alt="Nón kết đồng phục màu cam, thêu logo Công Đoàn Nitto Denko Việt Nam mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Nitto Denko<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item reveal" data-testid="hat-card" data-model="TB-MEKOGREEN" data-cat="non-tai-beo" data-need="non-tai-beo"><span class="gallery-item-media"><img src="assets/images/non-tai-beo-meko-green-that.webp" alt="Nón tai bèo đồng phục màu xanh navy, in logo Meko Green mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Meko Green<small class="gallery-item-cat">Nón tai bèo</small></button>
+        <button type="button" class="gallery-item reveal" data-testid="hat-card" data-model="BK-HAPPYCLEAN" data-cat="non-bucket" data-need="non-bucket"><span class="gallery-item-media"><img src="assets/images/non-bucket-happyclean-that.webp" alt="Nón bucket đồng phục màu xanh navy, in logo Happy Clean mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Happy Clean<small class="gallery-item-cat">Bucket</small></button>
+        <button type="button" class="gallery-item reveal" data-testid="hat-card" data-model="NK-BAOVIET" data-cat="non-ket" data-need="non-ket"><span class="gallery-item-media"><img src="assets/images/non-ket-bao-viet-that.webp" alt="Nón kết đồng phục màu trắng, thêu logo Bảo Việt - BYD DMi Club mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Bảo Việt<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item reveal" data-testid="hat-card" data-model="TB-VIETLUXTOUR" data-cat="non-tai-beo" data-need="non-tai-beo"><span class="gallery-item-media"><img src="assets/images/non-tai-beo-vietluxtour-that.webp" alt="Nón tai bèo (bucket) đồng phục màu trắng, in logo Vietluxtour mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Vietluxtour<small class="gallery-item-cat">Nón tai bèo</small></button>
+        <button type="button" class="gallery-item is-extra reveal" data-testid="hat-card" data-model="NK-NGHIASON" data-cat="non-ket" data-need="non-ket" hidden><span class="gallery-item-media"><img src="assets/images/non-ket-nghia-son-that.webp" alt="Nón kết đồng phục màu đen, thêu logo Nghĩa Sơn Furniture mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Nghĩa Sơn Furniture<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item is-extra reveal" data-testid="hat-card" data-model="NK-SADOHA" data-cat="non-ket" data-need="non-ket" hidden><span class="gallery-item-media"><img src="assets/images/non-ket-sadoha-travel-that.webp" alt="Nón kết đồng phục màu vàng, in logo Sadoha Travel mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Sadoha Travel<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item is-extra reveal" data-testid="hat-card" data-model="NK-TWASIA" data-cat="non-ket" data-need="non-ket" hidden><span class="gallery-item-media"><img src="assets/images/non-ket-tw-asia-that.webp" alt="Nón kết đồng phục màu xanh navy, thêu logo TW-Asia mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>TW-Asia<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item is-extra reveal" data-testid="hat-card" data-model="NK-TIM" data-cat="non-ket" data-need="non-ket" hidden><span class="gallery-item-media"><img src="assets/images/non-ket-tim-that.webp" alt="Lô nón kết đồng phục màu tím, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Đơn hàng nón kết (tím)<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item is-extra reveal" data-testid="hat-card" data-model="NK-BONG" data-cat="non-ket" data-need="non-ket" hidden><span class="gallery-item-media"><img src="assets/images/non-ket-bong-that.webp" alt="Nón kết đồng phục màu trắng, in logo Bông mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Bông<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item is-extra reveal" data-testid="hat-card" data-model="NK-DAITRANG" data-cat="non-ket" data-need="non-ket" hidden><span class="gallery-item-media"><img src="assets/images/non-ket-dai-trang-that.webp" alt="Nón kết đồng phục màu đen, thêu logo GT Đại Trang mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>GT Đại Trang<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item is-extra reveal" data-testid="hat-card" data-model="NK-HANWHA" data-cat="non-ket" data-need="non-ket" hidden><span class="gallery-item-media"><img src="assets/images/non-ket-hanwha-life-that.webp" alt="Nón kết đồng phục màu trắng, in logo Hanwha Life - Bảo Hiểm Nhân Thọ Hàn Quốc mặt trước và mặt sau, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>Hanwha Life<small class="gallery-item-cat">Nón kết</small></button>
+        <button type="button" class="gallery-item is-extra reveal" data-testid="hat-card" data-model="NK-TPDC" data-cat="non-ket" data-need="non-ket" hidden><span class="gallery-item-media"><img src="assets/images/non-ket-tpdc-that.webp" alt="Nón kết đồng phục màu xanh lá, in logo TPDC - Điều Phối Giao Dịch Trường Phát mặt trước, sản xuất thật tại xưởng PHOCO" width="1200" height="900" loading="lazy"></span><span class="gallery-item-arrow" aria-hidden="true">↗</span>TPDC<small class="gallery-item-cat">Nón kết</small></button>
+      </div>
+      <div class="gallery-more-wrap">
+        <button type="button" class="btn btn-outline gallery-more-btn" data-testid="more-hats">Xem thêm mẫu nón</button>
+      </div>
+    </div>
+  </section>
+
+<details class="section-fold" id="chon-non">
+  <summary class="fold-summary">
+    <span class="fold-summary-text">
+      <span class="fold-summary-eyebrow">Gợi ý nhanh</span>
+      <span class="fold-summary-title">Chọn May Nón Đồng Phục Phù Hợp Với Nhu Cầu</span>
+      <span class="fold-summary-teaser">Bấm để xem gợi ý chọn nhanh theo nhu cầu sử dụng</span>
+    </span>
+    <svg class="fold-summary-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+  </summary>
+  <div class="fold-body">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Gợi ý nhanh</span>
+        <h2>Chọn May Nón Đồng Phục Phù Hợp Với Nhu Cầu</h2>
+        <p>Chưa chắc nên chọn kiểu nón nào? Tham khảo bảng gợi ý theo nhu cầu sử dụng bên dưới, PHOCO sẽ tư vấn cụ thể hơn khi liên hệ.</p>
+      </div>
+      <div class="table-scroll needs-table reveal">
+        <table class="data-table">
+          <thead>
+            <tr><th>Nhu cầu</th><th>Loại nón phù hợp</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Đồng phục doanh nghiệp</td><td>Nón kết</td></tr>
+            <tr><td>Team building</td><td>Nón kết, nón bucket</td></tr>
+            <tr><td>Du lịch</td><td>Nón tai bèo</td></tr>
+            <tr><td>Hoạt động ngoài trời</td><td>Nón tai bèo, nón phối lưới</td></tr>
+            <tr><td>Local brand</td><td>Nón bucket, nón snapback</td></tr>
+            <tr><td>Nhà hàng, bếp</td><td>Nón bếp</td></tr>
+            <tr><td>Nhà máy, công trình</td><td>Nón trùm đầu</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="needs-cards">
+        <div class="needs-card reveal"><span class="needs-label">Đồng phục doanh nghiệp</span><span class="needs-value">Nón kết</span></div>
+        <div class="needs-card reveal"><span class="needs-label">Team building</span><span class="needs-value">Nón kết, nón bucket</span></div>
+        <div class="needs-card reveal"><span class="needs-label">Du lịch</span><span class="needs-value">Nón tai bèo</span></div>
+        <div class="needs-card reveal"><span class="needs-label">Hoạt động ngoài trời</span><span class="needs-value">Nón tai bèo, nón phối lưới</span></div>
+        <div class="needs-card reveal"><span class="needs-label">Local brand</span><span class="needs-value">Nón bucket, nón snapback</span></div>
+        <div class="needs-card reveal"><span class="needs-label">Nhà hàng, bếp</span><span class="needs-value">Nón bếp</span></div>
+        <div class="needs-card reveal"><span class="needs-label">Nhà máy, công trình</span><span class="needs-value">Nón trùm đầu</span></div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<section id="gia">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Chi phí tham khảo</span>
+        <h2>Chi Phí May Nón Đồng Phục Theo Số Lượng</h2>
+      </div>
+      <div class="pricing-section reveal">
+        <div class="pricing-main">
+          <div class="price-highlight">Nón Đồng Phục Từ <span class="price-amount">15.000đ</span>/Cái</div>
+          <p class="price-note">Giá thực tế phụ thuộc vào kiểu nón, chất liệu, kỹ thuật in thêu và số lượng đặt - chưa có bảng giá cố định cho mọi trường hợp, vui lòng cho PHOCO số lượng cụ thể để báo giá chính xác.</p>
+          <div class="pricing-ctas">
+            <a href="#lien-he" class="btn btn-primary" data-fb-event="QuoteCTAClick">Nhận Báo Giá Theo Số Lượng</a>
+            <a href="tel:0925949595" class="btn btn-outline-light">Hotline: 0925 94 95 95</a>
+          </div>
+        </div>
+        <ul class="pricing-checklist">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Đặt từ 10 cái</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Sản xuất trực tiếp, không qua trung gian</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Sản xuất trong 5-7 ngày</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Giao hàng toàn quốc</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<section id="trai-nghiem-non" data-testid="experience-section" class="story-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Khám phá chi tiết</span>
+        <h2>Khám Phá Từng Chi Tiết Nón PHOCO</h2>
+        <p>Ảnh thật từ một chiếc nón kết PHOCO đã sản xuất - cuộn xuống để xem rõ từng phần, từ tổng thể đến logo, chất liệu và đường may.</p>
+      </div>
+
+      <div class="story-scroll">
+        <div class="story-sticky">
+          <div class="story-media" data-testid="experience-media">
+            <img src="assets/images/experience-tongthe.webp" data-story="exp-1" alt="Tổng thể nón kết đồng phục PHOCO" width="1200" height="810" loading="lazy">
+            <img src="assets/images/experience-chatlieu.webp" data-story="exp-2" alt="Cận cảnh chất liệu vải và đường seam nón kết PHOCO" width="320" height="290" loading="lazy">
+            <img src="assets/images/experience-logo.webp" data-story="exp-3" alt="Cận cảnh logo thêu mặt trước nón kết PHOCO" width="450" height="250" loading="lazy">
+            <img src="assets/images/experience-khoasau.webp" data-story="exp-4" alt="Cận cảnh khóa chỉnh size phía sau nón kết PHOCO" width="270" height="190" loading="lazy">
+            <img src="assets/images/experience-vanh-may.webp" data-story="exp-5" alt="Cận cảnh vành nón và đường may nón kết PHOCO" width="630" height="240" loading="lazy">
+          </div>
+        </div>
+        <div class="story-steps">
+          <div class="story-step reveal" data-story-step="exp-1">
+            <img class="story-step-img" src="assets/images/experience-tongthe.webp" alt="Tổng thể nón kết đồng phục PHOCO" width="1200" height="810" loading="lazy">
+            <span class="step-num">Tổng thể</span>
+            <h3>Form chuẩn, lên dáng ngay khi đội</h3>
+            <p>Khung nón giữ form, không méo mó sau thời gian sử dụng - đúng theo mẫu rập PHOCO đã duyệt với khách.</p>
+          </div>
+          <div class="story-step reveal" data-story-step="exp-2">
+            <img class="story-step-img" src="assets/images/experience-chatlieu.webp" alt="Cận cảnh chất liệu vải và đường seam nón kết PHOCO" width="320" height="290" loading="lazy">
+            <span class="step-num">Chất liệu</span>
+            <h3>Vải bền màu, thoáng khi mặc lâu</h3>
+            <p>Lớp vải và đường seam ở thân nón được may chắc chắn, hạn chế xù lông và phai màu sau giặt.</p>
+          </div>
+          <div class="story-step reveal" data-story-step="exp-3">
+            <img class="story-step-img" src="assets/images/experience-logo.webp" alt="Cận cảnh logo thêu mặt trước nón kết PHOCO" width="450" height="250" loading="lazy">
+            <span class="step-num">Logo</span>
+            <h3>Thêu sắc nét, lên đúng vị trí yêu cầu</h3>
+            <p>Logo được thêu vi tính rõ từng chi tiết nhỏ, không lem màu, vị trí canh giữa chuẩn theo file khách duyệt.</p>
+          </div>
+          <div class="story-step reveal" data-story-step="exp-4">
+            <img class="story-step-img" src="assets/images/experience-khoasau.webp" alt="Cận cảnh khóa chỉnh size phía sau nón kết PHOCO" width="270" height="190" loading="lazy">
+            <span class="step-num">Khóa sau</span>
+            <h3>Khóa chỉnh size chắc tay</h3>
+            <p>Khóa kim loại phía sau chỉnh vừa nhiều cỡ đầu, bấm chắc, không tuột khi đội lâu.</p>
+          </div>
+          <div class="story-step reveal" data-story-step="exp-5">
+            <img class="story-step-img" src="assets/images/experience-vanh-may.webp" alt="Cận cảnh vành nón và đường may nón kết PHOCO" width="630" height="240" loading="lazy">
+            <span class="step-num">Vành &amp; đường may</span>
+            <h3>Đường may đều, vành không cong vênh</h3>
+            <p>Nhiều đường chỉ song song giữ form vành phẳng, cứng cáp, không bị cong sau khi dùng.</p>
+          </div>
+          <div class="story-step reveal" data-story-step="exp-5">
+            <span class="step-num">Đặt hàng</span>
+            <h3>Muốn đặt mẫu tương tự cho đội của bạn?</h3>
+            <p>Gửi logo và số lượng cần đặt, PHOCO báo giá và lên mẫu trong ngày.</p>
+            <a href="#lien-he" class="btn btn-primary" style="margin-top: 14px;" data-fb-event="experience_cta_click">Nhận báo giá ngay</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
-  <!-- =========== PRICING =========== -->
-  <section id="gia">
+
+<section id="chat-lieu" class="section-alt">
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-eyebrow">Bảng giá tham khảo</span>
-        <h2>Bảng Giá May Nón Đồng Phục 2026</h2>
+        <span class="section-eyebrow">6 loại chất liệu</span>
+        <h2>Chất Liệu Vải May Nón Đồng Phục</h2>
+        <p>Mỗi chất liệu phù hợp một mục đích sử dụng khác nhau, PHOCO tư vấn theo đúng nhu cầu thực tế</p>
       </div>
-      <div class="pricing-section reveal">
-        <div class="price-highlight">Nón Đồng Phục Từ <span class="price-amount">15.000đ</span>/Cái</div>
-        <p class="price-note">Giá thực tế phụ thuộc vào kiểu nón, chất liệu, kỹ thuật in thêu và số lượng đặt.</p>
-        <a href="tel:0925949595" class="btn btn-primary" data-fb-event="QuoteCTAClick">Hotline: 0925 94 95 95</a>
+      <div class="table-scroll reveal">
+        <table class="data-table">
+          <thead>
+            <tr><th>Loại vải</th><th>Đặc điểm</th><th>Phù hợp</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Delin</td><td>Sợi tổng hợp mỏng nhẹ, bề mặt hơi bóng, ít nhăn, khô nhanh</td><td>Nón cần dáng mỏng nhẹ, thời tiết nóng ẩm</td></tr>
+            <tr><td>Kaki Samsung</td><td>Sợi dệt mịn và đều, bề mặt hơi bóng, giữ form tốt</td><td>Nón công ty, sự kiện cần độ chỉn chu cao</td></tr>
+            <tr><td>Kaki 65/35</td><td>Pha giữa cotton và sợi tổng hợp, cân bằng độ bền và độ thoáng</td><td>Nón dùng thường xuyên, môi trường làm việc nhiều giờ</td></tr>
+            <tr><td>Kaki Việt Nam</td><td>Dệt trong nước, giá thành hợp lý, đa dạng màu sắc</td><td>Đơn số lượng lớn, cần tối ưu chi phí</td></tr>
+            <tr><td>Kaki Cotton</td><td>Tỉ lệ cotton cao, thấm hút mồ hôi tốt, mềm khi đội</td><td>Nón dùng hàng ngày, học sinh sinh viên</td></tr>
+            <tr><td>Vải dù</td><td>Nhẹ, chống thấm nước, khô nhanh</td><td>Nón tai bèo du lịch, hoạt động ngoài trời</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Đặc điểm từng loại vải là thông tin chất liệu phổ biến trên thị trường, PHOCO tư vấn cụ thể theo mẫu nón và nhu cầu thực tế khi liên hệ.</p>
+
+      <div class="color-fabric-strip reveal">
+        <h3>Màu Sắc &amp; Kho Vải Nguyên Liệu</h3>
+        <div class="color-fabric-grid">
+          <figure class="color-fabric-card">
+            <div class="product-img"><img src="assets/images/bang-mau-non.webp" alt="Nón bucket đồng phục PHOCO với nhiều lựa chọn màu sắc" width="900" height="900" loading="lazy"></div>
+            <figcaption>Đa dạng màu sắc theo yêu cầu</figcaption>
+          </figure>
+          <figure class="color-fabric-card">
+            <div class="product-img"><img src="assets/images/non-bucket-co-do-sao-vang.webp" alt="Nón bucket cờ đỏ sao vàng in logo Việt Nam, PHOCO đã sản xuất thực tế" width="550" height="733" loading="lazy"></div>
+            <figcaption>Nón bucket cờ đỏ sao vàng</figcaption>
+          </figure>
+          <figure class="color-fabric-card">
+            <div class="product-img"><img src="assets/images/non-ket-co-do-sao-vang.webp" alt="Nón kết (mũ lưỡi trai) cờ đỏ sao vàng in logo Việt Nam, PHOCO đã sản xuất thực tế" width="550" height="733" loading="lazy"></div>
+            <figcaption>Nón kết cờ đỏ sao vàng</figcaption>
+          </figure>
+          <figure class="color-fabric-card">
+            <div class="product-img"><img src="assets/images/kho-vai-nguyen-lieu.webp" alt="Kho vải nguyên liệu nhiều màu sắc tại xưởng may nón PHOCO" width="1200" height="900" loading="lazy"></div>
+            <figcaption>Kho vải nguyên liệu tại xưởng</figcaption>
+          </figure>
+        </div>
+        <p class="color-fabric-note">Nhận in/thêu màu sắc, họa tiết theo yêu cầu (kể cả mẫu cờ đỏ sao vàng dịp 30/4, 2/9) — chủ động kho vải ngay tại xưởng, không phụ thuộc nguồn hàng bên ngoài.</p>
       </div>
     </div>
   </section>
-  <!-- =========== PRINT/EMBROIDERY / KỸ THUẬT LOGO =========== -->
-  <section id="ky-thuat-logo" class="print-section">
+
+<section id="ky-thuat-logo" class="print-section">
     <div class="container">
       <div class="section-head reveal">
         <span class="section-eyebrow">Xưởng thật, làm thật</span>
@@ -1853,8 +2480,8 @@ section{ padding: 56px 0; }
 
         <article class="technique-card technique-card-cta reveal">
           <div class="technique-body">
-            <span class="usp-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <span class="usp-icon usp-icon-zalo" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 60 60"><text x="30" y="39" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="23" letter-spacing="-1" fill="currentColor">Zalo</text></svg>
             </span>
             <h3>Phương Pháp Khác</h3>
             <p>Chat ZALO tư vấn NGAY trong 5 PHÚT</p>
@@ -1864,16 +2491,14 @@ section{ padding: 56px 0; }
       </div>
     </div>
   </section>
-  <!-- =========== GALLERY / KHÁCH HÀNG =========== -->
-  <section id="thu-vien">
+
+<section id="nang-luc" class="capability-section">
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-eyebrow">In Nón Theo Yêu Cầu</span>
-        <h2>Hình Ảnh Nón Đồng Phục PHOCO Đã Sản Xuất</h2>
-        <p>Một số mẫu nón PHOCO đã thực hiện thực tế cho doanh nghiệp, nhà hàng, trường học, sự kiện và đội nhóm.</p>
+        <span class="section-eyebrow">Năng lực sản xuất</span>
+        <h2>PHOCO Tại Xưởng Sản Xuất Trực Tiếp</h2>
       </div>
-
-      <div class="process-photos">
+      <div class="process-photos reveal">
         <figure class="process-photo reveal">
           <img src="assets/images/kho-vai-nguyen-lieu.webp" alt="Kho vải nguyên liệu nhiều màu sắc tại xưởng may nón PHOCO" width="1200" height="900" loading="lazy">
           <figcaption>NÓN SẴN KHO</figcaption>
@@ -1887,242 +2512,69 @@ section{ padding: 56px 0; }
           <figcaption>Công đoạn thêu logo</figcaption>
         </figure>
       </div>
+      <div class="capability-box reveal">
+        <div class="capability-stat"><strong>10+</strong><span>Năm kinh nghiệm sản xuất</span></div>
+        <div class="capability-stat"><strong>5.000+</strong><span>Thương hiệu đã hợp tác</span></div>
+        <div class="capability-stat"><strong>Trực tiếp</strong><span>Không qua trung gian, chủ động tiến độ</span></div>
+        <div class="capability-cta">
+          <div>
+            <a href="https://fliphtml5.com/dongphucphoco/jwej/" target="_blank" rel="noopener" class="btn btn-outline">Mở Toàn Màn Hình ↗</a>
+            <a href="assets/HSNL_PHOCO_2026.pdf" target="_blank" rel="noopener" class="btn btn-outline">Tải PDF (13 trang)</a>
+          </div>
+          <small>13 trang &mdash; giới thiệu công ty, năng lực sản xuất &amp; khách hàng tiêu biểu. Bản PDF và bản lật là cùng một phiên bản đã duyệt.</small>
+        </div>
+      </div>
 
-      <div class="gallery-grid">
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-01.webp" alt="Nón kết đồng phục màu xanh navy, thêu logo mặt trước" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-02.webp" alt="Nón kết đồng phục màu đỏ, thêu logo cách điệu mặt trước, phong cách năng động" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-03.webp" alt="Nón kết đồng phục màu nâu be, thêu logo mặt trước, phong cách lịch sự" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-04.webp" alt="Nón kết đồng phục màu đỏ, thêu logo quán cà phê mặt trước" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-05.webp" alt="Nón kết đồng phục màu đen, thêu logo doanh nghiệp mặt trước" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-06.webp" alt="Nón kết đồng phục màu xanh dương, thêu logo mặt trước, dùng cho ngành kỹ thuật" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-07.webp" alt="Nón kết đồng phục màu đỏ, thêu logo nhà thuốc mặt trước" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-08.webp" alt="Lô nón kết đồng phục nhiều màu vàng xanh, in logo đoàn du lịch" width="700" height="700" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-09.webp" alt="Nón kết đồng phục phối màu hai tông, thiết kế trẻ trung" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-10.webp" alt="Nón kết đồng phục thêu logo phẳng mặt trước, đường nét sắc nét" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-ket-11.webp" alt="Nón kết đồng phục màu xanh lá, thêu logo nổi khối mặt trước" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-tai-beo-01.webp" alt="Nón tai bèo đồng phục size trẻ em, vành rộng che nắng" width="700" height="933" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-tai-beo-02.webp" alt="Nón vành rộng đồng phục màu be, khóa cài mặt trước" width="700" height="934" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-non-tai-beo-03.webp" alt="Nón tai bèo đồng phục màu xanh ngọc, thêu logo mặt trước" width="700" height="700" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-superpro.webp" alt="Nón kết đồng phục màu đen, thêu logo Superpro Suspension Parts mặt trước" width="700" height="933" loading="lazy"></div>
-        <div class="gallery-item reveal"><img src="assets/images/gallery-coopxtra.webp" alt="Nón phối lưới đồng phục màu trắng, thêu logo Co.opXtra mặt trước" width="700" height="933" loading="lazy"></div>
+      <div class="hsnl-embed reveal">
+        <div class="hsnl-embed-head">
+          <h3>Hồ Sơ Năng Lực PHOCO 2026</h3>
+          <span class="hsnl-embed-links">
+            <a href="assets/HSNL_PHOCO_2026.pdf" target="_blank" rel="noopener">Tải PDF ↓</a>
+            <a href="https://fliphtml5.com/dongphucphoco/jwej/" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+          </span>
+        </div>
+        <div class="hsnl-embed-frame">
+          <iframe src="https://online.fliphtml5.com/dongphucphoco/jwej/" seamless="seamless" scrolling="no" allowfullscreen="true" allowtransparency="true" loading="lazy" title="Hồ Sơ Năng Lực PHOCO - xem dạng lật trang"></iframe>
+        </div>
       </div>
     </div>
   </section>
-  <!-- =========== CONTACT / FORM =========== -->
-  <section id="lien-he" class="contact-section">
+
+<section id="xuong-thuc-te" class="section-alt team-section">
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-eyebrow">Liên hệ ngay</span>
-        <h2>Gửi Thông Tin, Nhận Báo Giá Nón Đồng Phục</h2>
-        <p>Chỉ cần gửi số lượng và nhu cầu. PHOCO sẽ tư vấn mẫu và báo giá theo đơn hàng của bạn.</p>
+        <span class="section-eyebrow">Đội ngũ PHOCO</span>
+        <h2>PHOCO, Xưởng May Nón Trực Tiếp</h2>
+        <p>PHOCO là công ty may nón đồng phục uy tín. Xưởng chúng tôi có trên 10 năm kinh nghiệm, hợp tác với hơn +5.000 thương hiệu trên toàn quốc.</p>
+<p>PHOCO với đội ngũ tận tâm, tận tình, chuyên nghiệp luôn mong muốn mang đến cho khách hàng những sản phẩm chất lượng nhất</p>
       </div>
-      <div class="contact-wrap">
-        <div class="contact-info reveal">
-          <h3>Thông Tin Liên Hệ</h3>
-          <ul>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              <div><strong>Hotline:</strong><br><a href="tel:0925949595">0925 94 95 95</a></div>
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              <div><strong>Địa chỉ xưởng:</strong><br>413/36 Lê Văn Quới, Bình Trị Đông, TP.HCM</div>
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"></path><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"></path><path d="m22 6-10 7L2 6"></path></svg>
-              <div><strong>Email:</strong><br><a href="mailto:lienhe.phoco@gmail.com">lienhe.phoco@gmail.com</a></div>
-            </li>
-          </ul>
-          <div class="hours">Nhận tư vấn báo giá qua điện thoại hoặc form liên hệ bên cạnh.</div>
-        </div>
-
-        <div class="form-card reveal">
-          <h3>Nhận Báo Giá Nón Trong 3 Phút</h3>
-          <p>Hãy để lại thông tin – PHOCO sẽ tư vấn mẫu phù hợp và báo giá ngay theo nhu cầu của bạn.</p>
-
-          <div class="form-status" role="status" aria-live="polite"></div>
-
-          <form id="quote-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="qf-name">Họ tên <span class="required">*</span></label>
-                <input type="text" id="qf-name" name="name" placeholder="Nguyễn Văn A" autocomplete="name">
-                <span class="field-error"></span>
-              </div>
-              <div class="form-group">
-                <label for="qf-phone">Số điện thoại <span class="required">*</span></label>
-                <input type="tel" id="qf-phone" name="phone" placeholder="09xx xxx xxx" autocomplete="tel">
-                <span class="field-error"></span>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="qf-quantity">Số lượng cần đặt <span class="required">*</span></label>
-                <input type="text" id="qf-quantity" name="quantity" placeholder="VD: 50 cái">
-                <span class="field-error"></span>
-              </div>
-              <div class="form-group">
-                <label for="qf-need">Nhu cầu <span class="required">*</span></label>
-                <select id="qf-need" name="need">
-                  <option value="" selected disabled>Chọn loại nón</option>
-                  <option value="non-ket">Nón kết (nón lưỡi trai)</option>
-                  <option value="non-bucket">Nón bucket</option>
-                  <option value="non-tai-beo">Nón tai bèo</option>
-                  <option value="non-phoi-luoi">Nón phối lưới</option>
-                  <option value="non-snapback">Nón snapback</option>
-                  <option value="non-nua-dau">Nón nửa đầu</option>
-                  <option value="non-bep">Nón bếp, đầu bếp</option>
-                  <option value="non-trum-dau">Nón trùm đầu bảo hộ</option>
-                  <option value="chua-ro">Chưa rõ, cần tư vấn thêm</option>
-                </select>
-                <span class="field-error"></span>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">NHẬN BÁO GIÁ & TƯ VẤN MIỄN PHÍ</button>
-          </form>
-        </div>
+      <div class="team-banner reveal">
+        <img src="assets/images/team-photo.webp" alt="Đội ngũ nhân sự PHOCO chụp hình trước xưởng sản xuất" width="1400" height="926" loading="lazy">
       </div>
+      <div class="team-portraits">
+        <figure class="team-portrait reveal">
+          <img src="assets/images/staff-portrait-1.webp" alt="Nhân sự tư vấn PHOCO trong đồng phục công ty" width="500" height="666" loading="lazy">
+          <figcaption>Tư vấn &amp; chăm sóc khách hàng</figcaption>
+        </figure>
+        <figure class="team-portrait reveal">
+          <img src="assets/images/staff-portrait-2.webp" alt="Nhân sự PHOCO trong đồng phục công ty" width="600" height="750" loading="lazy">
+          <figcaption>Đội ngũ vận hành sản xuất</figcaption>
+        </figure>
+      </div>
+
     </div>
   </section>
-  <!-- =========== PAIN POINT / GIỚI THIỆU =========== -->
-  <section id="gioi-thieu" class="pain-point reveal">
-    <div class="container pain-point-grid">
-      <div class="pain-point-copy">
-        <div class="section-head section-head-left">
-          <span class="section-eyebrow">Vì sao cần nón đồng phục</span>
-          <h2>Công ty may nón đồng phục uy tín</h2>
-        </div>
-        <p>Nón đồng phục giúp đội ngũ trông chuyên nghiệp hơn và trở thành kênh nhận diện thương hiệu di động mỗi khi nhân viên ra ngoài làm việc hay tham gia sự kiện. Nhóm nhỏ, lớp học, sự kiện vừa và nhỏ vẫn thường khó tìm nơi nhận số lượng ít. <strong>PHOCO nhận đặt từ 10 cái</strong>, nên nhóm nhỏ vẫn có nón đồng bộ như doanh nghiệp lớn.</p>
-      </div>
-      <div class="pain-point-media">
-        <img src="assets/images/staff-portrait-1.webp" alt="Nhân sự PHOCO trong đồng phục công ty, đại diện cho đội ngũ chuyên nghiệp" width="500" height="666" loading="lazy">
-      </div>
-    </div>
-  </section>
-  <!-- =========== PERSONA =========== -->
-  <section id="doi-tuong" class="section-alt">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-eyebrow">Phù hợp nhiều ngành nghề</span>
-        <h2>Nón Đồng Phục Theo Nhu Cầu Sử Dụng</h2>
-        <p>Xem nhóm của bạn phù hợp với nhu cầu nào bên dưới</p>
-      </div>
-      <div class="persona-grid">
-        <article class="persona-card reveal">
-          <h3><span class="persona-icon" aria-hidden="true">🏢</span>Doanh nghiệp</h3>
-          <p>Nón đồng phục nhận diện nhân viên, làm quà tặng đối tác hoặc quảng bá thương hiệu khi tham gia sự kiện bên ngoài.</p>
-        </article>
-        <article class="persona-card reveal">
-          <h3><span class="persona-icon" aria-hidden="true">🎤</span>Công ty tổ chức sự kiện</h3>
-          <p>Nón đồng bộ cho hội nghị, activation, team building, dễ nhận ra đội ngũ ban tổ chức giữa đám đông.</p>
-        </article>
-        <article class="persona-card reveal">
-          <h3><span class="persona-icon" aria-hidden="true">☕</span>Nhà hàng, khách sạn, quán cà phê</h3>
-          <p>Nón bếp hoặc nón kết cho nhân viên phục vụ và bếp, vừa đồng bộ vừa gọn gàng khi làm việc.</p>
-        </article>
-        <article class="persona-card reveal">
-          <h3><span class="persona-icon" aria-hidden="true">🎓</span>Trường học, CLB, đội nhóm</h3>
-          <p>Nón đồng phục cho hoạt động ngoại khóa, hội trại, số lượng ít vẫn nhận may.</p>
-        </article>
-        <article class="persona-card reveal">
-          <h3><span class="persona-icon" aria-hidden="true">✈️</span>Công ty du lịch</h3>
-          <p>Nón phát cho đoàn khách, dễ nhận diện nhau giữa hành trình, in logo công ty lữ hành.</p>
-        </article>
-        <article class="persona-card reveal">
-          <h3><span class="persona-icon" aria-hidden="true">🏷️</span>Nhãn hàng, shop</h3>
-          <p>Nón làm merchandise mang dấu ấn thương hiệu riêng, tùy chỉnh thiết kế theo concept của shop.</p>
-        </article>
-      </div>
-      <p class="persona-note">Ngoài các nhóm trên, PHOCO vẫn nhận đặt cho đại lý quảng cáo quà tặng, công trình/nhà máy/xưởng sản xuất và các dịp lễ lớn như 30/4, 2/9 (nón cờ đỏ sao vàng). Xem thêm ở phần <a href="#faq">câu hỏi thường gặp</a> hoặc liên hệ trực tiếp để được tư vấn.</p>
-    </div>
-  </section>
-  <!-- =========== CHỌN LOẠI NÓN NÀO =========== -->
-  <section id="chon-non" class="section-alt">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-eyebrow">Gợi ý nhanh</span>
-        <h2>Chọn May Nón Đồng Phục Phù Hợp Với Nhu Cầu</h2>
-        <p>Chưa chắc nên chọn kiểu nón nào? Tham khảo bảng gợi ý theo nhu cầu sử dụng bên dưới, PHOCO sẽ tư vấn cụ thể hơn khi liên hệ.</p>
-      </div>
-      <div class="table-scroll needs-table reveal">
-        <table class="data-table">
-          <thead>
-            <tr><th>Nhu cầu</th><th>Loại nón phù hợp</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Đồng phục doanh nghiệp</td><td>Nón kết</td></tr>
-            <tr><td>Team building</td><td>Nón kết, nón bucket</td></tr>
-            <tr><td>Du lịch</td><td>Nón tai bèo</td></tr>
-            <tr><td>Hoạt động ngoài trời</td><td>Nón tai bèo, nón phối lưới</td></tr>
-            <tr><td>Local brand</td><td>Nón bucket, nón snapback</td></tr>
-            <tr><td>Nhà hàng, bếp</td><td>Nón bếp</td></tr>
-            <tr><td>Nhà máy, công trình</td><td>Nón trùm đầu</td></tr>
-          </tbody>
-        </table>
-      </div>
 
-      <div class="needs-cards">
-        <div class="needs-card reveal"><span class="needs-label">Đồng phục doanh nghiệp</span><span class="needs-value">Nón kết</span></div>
-        <div class="needs-card reveal"><span class="needs-label">Team building</span><span class="needs-value">Nón kết, nón bucket</span></div>
-        <div class="needs-card reveal"><span class="needs-label">Du lịch</span><span class="needs-value">Nón tai bèo</span></div>
-        <div class="needs-card reveal"><span class="needs-label">Hoạt động ngoài trời</span><span class="needs-value">Nón tai bèo, nón phối lưới</span></div>
-        <div class="needs-card reveal"><span class="needs-label">Local brand</span><span class="needs-value">Nón bucket, nón snapback</span></div>
-        <div class="needs-card reveal"><span class="needs-label">Nhà hàng, bếp</span><span class="needs-value">Nón bếp</span></div>
-        <div class="needs-card reveal"><span class="needs-label">Nhà máy, công trình</span><span class="needs-value">Nón trùm đầu</span></div>
-      </div>
-    </div>
-  </section>
-  <!-- =========== MATERIALS =========== -->
-  <section id="chat-lieu" class="section-alt">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-eyebrow">6 loại chất liệu</span>
-        <h2>Chất Liệu Vải May Nón Đồng Phục</h2>
-        <p>Mỗi chất liệu phù hợp một mục đích sử dụng khác nhau, PHOCO tư vấn theo đúng nhu cầu thực tế</p>
-      </div>
-      <div class="table-scroll reveal">
-        <table class="data-table">
-          <thead>
-            <tr><th>Loại vải</th><th>Đặc điểm</th><th>Phù hợp</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Delin</td><td>Sợi tổng hợp mỏng nhẹ, bề mặt hơi bóng, ít nhăn, khô nhanh</td><td>Nón cần dáng mỏng nhẹ, thời tiết nóng ẩm</td></tr>
-            <tr><td>Kaki Samsung</td><td>Sợi dệt mịn và đều, bề mặt hơi bóng, giữ form tốt</td><td>Nón công ty, sự kiện cần độ chỉn chu cao</td></tr>
-            <tr><td>Kaki 65/35</td><td>Pha giữa cotton và sợi tổng hợp, cân bằng độ bền và độ thoáng</td><td>Nón dùng thường xuyên, môi trường làm việc nhiều giờ</td></tr>
-            <tr><td>Kaki Việt Nam</td><td>Dệt trong nước, giá thành hợp lý, đa dạng màu sắc</td><td>Đơn số lượng lớn, cần tối ưu chi phí</td></tr>
-            <tr><td>Kaki Cotton</td><td>Tỉ lệ cotton cao, thấm hút mồ hôi tốt, mềm khi đội</td><td>Nón dùng hàng ngày, học sinh sinh viên</td></tr>
-            <tr><td>Vải dù</td><td>Nhẹ, chống thấm nước, khô nhanh</td><td>Nón tai bèo du lịch, hoạt động ngoài trời</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="table-note">Đặc điểm từng loại vải là thông tin chất liệu phổ biến trên thị trường, PHOCO tư vấn cụ thể theo mẫu nón và nhu cầu thực tế khi liên hệ.</p>
-
-      <div class="color-showcase reveal">
-        <h3>Đa Dạng Màu Sắc Theo Yêu Cầu</h3>
-        <div class="color-showcase-frame">
-          <img src="assets/images/bang-mau-non.webp" alt="Nón bucket đồng phục PHOCO với nhiều lựa chọn màu sắc" width="900" height="900" loading="lazy">
-        </div>
-        <p class="color-showcase-note">Từ màu đơn sắc đến mẫu nón cờ đỏ sao vàng, mũ lưỡi trai cờ đỏ sao vàng mang tinh thần nón Việt cho dịp 30/4, 2/9, PHOCO nhận in và thêu màu sắc, họa tiết theo đúng yêu cầu.</p>
-        <div class="flag-showcase">
-          <figure class="flag-showcase-item">
-            <img src="assets/images/non-bucket-co-do-sao-vang.webp" alt="Nón bucket cờ đỏ sao vàng in logo Việt Nam, PHOCO đã sản xuất thực tế" width="550" height="733" loading="lazy">
-            <figcaption>Nón bucket cờ đỏ sao vàng</figcaption>
-          </figure>
-          <figure class="flag-showcase-item">
-            <img src="assets/images/non-ket-co-do-sao-vang.webp" alt="Nón kết (mũ lưỡi trai) cờ đỏ sao vàng in logo Việt Nam, PHOCO đã sản xuất thực tế" width="550" height="733" loading="lazy">
-            <figcaption>Nón kết cờ đỏ sao vàng</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="fabric-stock reveal">
-        <img src="assets/images/kho-vai-nguyen-lieu.webp" alt="Kho vải nguyên liệu nhiều màu sắc tại xưởng may nón PHOCO" width="1200" height="900" loading="lazy">
-        <p>Kho vải nguyên liệu đa dạng màu sắc, chủ động ngay tại xưởng, không phụ thuộc nguồn hàng bên ngoài.</p>
-      </div>
-    </div>
-  </section>
-  <!-- =========== USP / WHY PHOCO =========== -->
-  <section id="vi-sao-chon-phoco">
+<details class="section-fold" id="vi-sao-chon-phoco">
+  <summary class="fold-summary">
+    <span class="fold-summary-text">
+      <span class="fold-summary-eyebrow">Lý do lựa chọn</span>
+      <span class="fold-summary-title">Tại Sao Doanh Nghiệp Chọn PHOCO?</span>
+      <span class="fold-summary-teaser">Bấm để xem lý do doanh nghiệp chọn PHOCO</span>
+    </span>
+    <svg class="fold-summary-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+  </summary>
+  <div class="fold-body">
     <div class="container">
       <div class="section-head reveal">
         <span class="section-eyebrow">Lý do lựa chọn</span>
@@ -2173,9 +2625,10 @@ section{ padding: 56px 0; }
         </div>
       </div>
     </div>
-  </section>
-  <!-- =========== PROCESS =========== -->
-  <section id="quy-trinh" class="section-alt">
+  </div>
+</details>
+
+<section id="quy-trinh" class="section-alt">
     <div class="container">
       <div class="section-head reveal">
         <span class="section-eyebrow">5 bước</span>
@@ -2205,33 +2658,95 @@ section{ padding: 56px 0; }
       </div>
     </div>
   </section>
-  <!-- =========== TEAM / XƯỞNG THỰC TẾ =========== -->
-  <section id="xuong-thuc-te" class="section-alt team-section">
+
+<details class="section-fold" id="hanh-trinh">
+  <summary class="fold-summary">
+    <span class="fold-summary-text">
+      <span class="fold-summary-eyebrow">Từ nguyên liệu đến thành phẩm</span>
+      <span class="fold-summary-title">Hành Trình Một Chiếc Nón PHOCO</span>
+      <span class="fold-summary-teaser">Bấm để xem hành trình sản xuất một chiếc nón PHOCO</span>
+    </span>
+    <svg class="fold-summary-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+  </summary>
+  <div class="fold-body">
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-eyebrow">Đội ngũ PHOCO</span>
-        <h2>PHOCO, Xưởng May Nón Trực Tiếp</h2>
-        <p>PHOCO là công ty may nón đồng phục uy tín. Xưởng chúng tôi có trên 10 năm kinh nghiệm, hợp tác với hơn +5.000 thương hiệu trên toàn quốc.</p>
-<p>PHOCO với đội ngũ tận tâm, tận tình, chuyên nghiệp luôn mong muốn mang đến cho khách hàng những sản phẩm chất lượng nhất</p>
+        <span class="section-eyebrow">Từ nguyên liệu đến thành phẩm</span>
+        <h2>Hành Trình Một Chiếc Nón PHOCO</h2>
+        <p>Cuộn xuống để xem từng công đoạn thực hiện ngay tại xưởng PHOCO.</p>
       </div>
-      <div class="team-banner reveal">
-        <img src="assets/images/team-photo.webp" alt="Đội ngũ nhân sự PHOCO chụp hình trước xưởng sản xuất" width="1400" height="926" loading="lazy">
+      <div class="story-scroll">
+        <div class="story-sticky">
+          <div class="story-media">
+            <img src="assets/images/kho-vai-nguyen-lieu.webp" data-story="1" alt="Kho vải nguyên liệu nhiều màu sắc tại xưởng may nón PHOCO" width="1200" height="900" loading="lazy">
+            <img src="assets/images/xuong-may-cong-doan-may-non.webp" data-story="2" alt="Công nhân đang may nón đồng phục PHOCO tại xưởng sản xuất" width="900" height="900" loading="lazy">
+            <img src="assets/images/may-theu-tajima-cong-doan.webp" data-story="3" alt="Máy thêu vi tính đang thêu logo lên nón tại xưởng PHOCO" width="600" height="400" loading="lazy">
+            <img src="assets/images/may-ep-nhiet-xuong-phoco.webp" data-story="4" alt="Máy ép nhiệt in chuyển nhiệt lên nón tại xưởng PHOCO" width="800" height="600" loading="lazy">
+          </div>
+        </div>
+        <div class="story-steps">
+          <div class="story-step reveal" data-story-step="1">
+            <img class="story-step-img" src="assets/images/kho-vai-nguyen-lieu.webp" alt="Kho vải nguyên liệu nhiều màu sắc tại xưởng may nón PHOCO" width="1200" height="900" loading="lazy">
+            <span class="step-num">01</span>
+            <h3>Nguyên liệu</h3>
+            <p>Vải được chọn và kiểm tra ngay tại kho nguyên liệu của xưởng, chủ động màu sắc và số lượng.</p>
+          </div>
+          <div class="story-step reveal" data-story-step="2">
+            <img class="story-step-img" src="assets/images/xuong-may-cong-doan-may-non.webp" alt="Công nhân đang may nón đồng phục PHOCO tại xưởng sản xuất" width="900" height="900" loading="lazy">
+            <span class="step-num">02</span>
+            <h3>Cắt &amp; may</h3>
+            <p>Thợ may trực tiếp tại xưởng cắt và may từng chi tiết nón theo mẫu đã duyệt.</p>
+          </div>
+          <div class="story-step reveal" data-story-step="3">
+            <img class="story-step-img" src="assets/images/may-theu-tajima-cong-doan.webp" alt="Máy thêu vi tính đang thêu logo lên nón tại xưởng PHOCO" width="600" height="400" loading="lazy">
+            <span class="step-num">03</span>
+            <h3>Thêu logo</h3>
+            <p>Máy thêu vi tính thêu logo sắc nét, đường chỉ đều, bền theo thời gian sử dụng.</p>
+          </div>
+          <div class="story-step reveal" data-story-step="4">
+            <img class="story-step-img" src="assets/images/may-ep-nhiet-xuong-phoco.webp" alt="Máy ép nhiệt in chuyển nhiệt lên nón tại xưởng PHOCO" width="800" height="600" loading="lazy">
+            <span class="step-num">04</span>
+            <h3>In chuyển nhiệt</h3>
+            <p>Với logo nhiều màu, máy ép nhiệt lên màu chi tiết trước khi hoàn thiện thành phẩm.</p>
+          </div>
+        </div>
       </div>
-      <div class="team-portraits">
-        <figure class="team-portrait reveal">
-          <img src="assets/images/staff-portrait-1.webp" alt="Nhân sự tư vấn PHOCO trong đồng phục công ty" width="500" height="666" loading="lazy">
-          <figcaption>Tư vấn &amp; chăm sóc khách hàng</figcaption>
-        </figure>
-        <figure class="team-portrait reveal">
-          <img src="assets/images/staff-portrait-2.webp" alt="Nhân sự PHOCO trong đồng phục công ty" width="600" height="750" loading="lazy">
-          <figcaption>Đội ngũ vận hành sản xuất</figcaption>
-        </figure>
-      </div>
+    </div>
+  </div>
+</details>
 
+<section id="danh-gia" class="section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Đánh giá thực tế</span>
+        <h2>Khách Hàng Nói Gì Về PHOCO?</h2>
+      </div>
+      <div class="review-grid">
+        <figure class="review-card reveal">
+          <blockquote>"Sản phẩm tại Xưởng Nón PHOCO khá đẹp, được thiết kế miễn phí và giao hàng đúng hẹn."</blockquote>
+          <figcaption>
+            <img src="assets/images/review-truong-quang-hung.webp" alt="Chân dung anh Trương Quang Hưng, CEO Công ty Cổ phần Nhật Minh Building" width="72" height="72" loading="lazy">
+            <div>
+              <span class="review-name">Trương Quang Hưng</span>
+              <span class="review-role">CEO, Công ty Cổ phần Nhật Minh Building</span>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="review-card reveal">
+          <blockquote>"PHOCO là đối tác uy tín đã hợp tác cùng Donagift nhiều năm trong lĩnh vực cung cấp nón đồng phục làm quà tặng doanh nghiệp. Sản phẩm đẹp, giá tốt, quy trình làm việc chuyên nghiệp."</blockquote>
+          <figcaption>
+            <img src="assets/images/review-nguyen-thanh-trung.webp" alt="Chân dung anh Nguyễn Thanh Trung, CEO Công ty Sản xuất Thương mại Donagift" width="72" height="72" loading="lazy">
+            <div>
+              <span class="review-name">Nguyễn Thanh Trung</span>
+              <span class="review-role">CEO, Công ty Sản xuất Thương mại Donagift</span>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
-  <!-- =========== FAQ =========== -->
-  <section id="faq" class="section-alt">
+
+<section id="faq" class="section-alt">
     <div class="container">
       <div class="section-head reveal">
         <span class="section-eyebrow">Giải đáp thắc mắc</span>
@@ -2301,39 +2816,105 @@ section{ padding: 56px 0; }
       </div>
     </div>
   </section>
-  <!-- =========== REVIEW KHÁCH HÀNG =========== -->
-  <section id="danh-gia" class="section-alt">
+
+<section id="lien-he" class="contact-section">
     <div class="container">
       <div class="section-head reveal">
-        <span class="section-eyebrow">Đánh giá thực tế</span>
-        <h2>Khách Hàng Nói Gì Về PHOCO?</h2>
+        <span class="section-eyebrow">Liên hệ ngay</span>
+        <h2>Gửi Thông Tin, Nhận Báo Giá Nón Đồng Phục</h2>
+        <p>Chỉ cần gửi số lượng và nhu cầu. PHOCO sẽ tư vấn mẫu và báo giá theo đơn hàng của bạn.</p>
       </div>
-      <div class="review-grid">
-        <figure class="review-card reveal">
-          <blockquote>"Sản phẩm tại Xưởng Nón PHOCO khá đẹp, được thiết kế miễn phí và giao hàng đúng hẹn."</blockquote>
-          <figcaption>
-            <img src="assets/images/review-truong-quang-hung.webp" alt="Chân dung anh Trương Quang Hưng, CEO Công ty Cổ phần Nhật Minh Building" width="72" height="72" loading="lazy">
-            <div>
-              <span class="review-name">Trương Quang Hưng</span>
-              <span class="review-role">CEO, Công ty Cổ phần Nhật Minh Building</span>
+      <div class="contact-wrap">
+        <div class="contact-info reveal">
+          <h3>Thông Tin Liên Hệ</h3>
+          <ul>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <div><strong>Hotline:</strong><br><a href="tel:0925949595">0925 94 95 95</a></div>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"></path><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"></path><path d="m22 6-10 7L2 6"></path></svg>
+              <div><strong>Email:</strong><br><a href="mailto:lienhe.phoco@gmail.com">lienhe.phoco@gmail.com</a></div>
+            </li>
+          </ul>
+          <div class="contact-address-blocks">
+            <div class="contact-address-block" data-testid="office">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <div>
+                <strong>Văn phòng giao dịch:</strong><br>
+                413/36 Lê Văn Quới, P. Bình Trị Đông, TP.HCM<br>
+                <a href="https://maps.app.goo.gl/Yp6642ynx6DLtQWb9" target="_blank" rel="noopener noreferrer" class="contact-map-link">Xem trên Google Maps &rarr;</a>
+              </div>
             </div>
-          </figcaption>
-        </figure>
-        <figure class="review-card reveal">
-          <blockquote>"PHOCO là đối tác uy tín đã hợp tác cùng Donagift nhiều năm trong lĩnh vực cung cấp nón đồng phục làm quà tặng doanh nghiệp. Sản phẩm đẹp, giá tốt, quy trình làm việc chuyên nghiệp."</blockquote>
-          <figcaption>
-            <img src="assets/images/review-nguyen-thanh-trung.webp" alt="Chân dung anh Nguyễn Thanh Trung, CEO Công ty Sản xuất Thương mại Donagift" width="72" height="72" loading="lazy">
-            <div>
-              <span class="review-name">Nguyễn Thanh Trung</span>
-              <span class="review-role">CEO, Công ty Sản xuất Thương mại Donagift</span>
+            <div class="contact-address-block" data-testid="factory">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <div>
+                <strong>Xưởng sản xuất:</strong><br>
+                413/29A Lê Văn Quới, P. Bình Trị Đông, TP.HCM<br>
+                <a href="https://maps.app.goo.gl/GmkEAX8Hmi5226aT9" target="_blank" rel="noopener noreferrer" class="contact-map-link">Xem trên Google Maps &rarr;</a>
+              </div>
             </div>
-          </figcaption>
-        </figure>
+          </div>
+          <div class="hours">Nhận tư vấn báo giá qua điện thoại hoặc form liên hệ bên cạnh.</div>
+        </div>
+
+        <div class="form-card reveal">
+          <h3>Nhận Báo Giá Nón Trong 3 Phút</h3>
+          <p>Hãy để lại thông tin – PHOCO sẽ tư vấn mẫu phù hợp và báo giá ngay theo nhu cầu của bạn.</p>
+
+          <div class="form-status" role="status" aria-live="polite"></div>
+
+          <!-- method="post": nếu JS bị tắt/lỗi (không chạy được
+               preventDefault() để JS tự xử lý gửi), trình duyệt sẽ gửi
+               form THẬT theo kiểu truyền thống - bắt buộc dùng POST để
+               tên/điện thoại/số lượng không bị gắn vào query string của
+               URL (GET), vốn có thể lộ ra trong lịch sử trình duyệt,
+               log máy chủ, hoặc header Referer. -->
+          <form id="quote-form" method="post" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="qf-name">Họ tên <span class="optional-hint">(tùy chọn)</span></label>
+                <input type="text" id="qf-name" name="name" placeholder="Nguyễn Văn A (không bắt buộc)" autocomplete="name">
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="qf-phone">Số điện thoại <span class="required">*</span></label>
+                <input type="tel" id="qf-phone" name="phone" placeholder="09xx xxx xxx" autocomplete="tel">
+                <span class="field-error"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="qf-quantity">Số lượng cần đặt <span class="required">*</span></label>
+                <input type="text" id="qf-quantity" name="quantity" placeholder="VD: 500 (tối thiểu 10 cái)" inputmode="numeric">
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="qf-need">Nhu cầu <span class="required">*</span></label>
+                <select id="qf-need" name="need">
+                  <option value="" selected disabled>Chọn loại nón</option>
+                  <option value="non-ket">Nón kết (nón lưỡi trai)</option>
+                  <option value="non-bucket">Nón bucket</option>
+                  <option value="non-tai-beo">Nón tai bèo</option>
+                  <option value="non-phoi-luoi">Nón phối lưới</option>
+                  <option value="non-snapback">Nón snapback</option>
+                  <option value="non-nua-dau">Nón nửa đầu</option>
+                  <option value="non-bep">Nón bếp, đầu bếp</option>
+                  <option value="non-trum-dau">Nón trùm đầu bảo hộ</option>
+                  <option value="chua-ro">Chưa rõ, cần tư vấn thêm</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+            </div>
+            <input type="hidden" id="qf-note" name="note" value="">
+            <button type="submit" class="btn btn-primary btn-block">NHẬN BÁO GIÁ & TƯ VẤN MIỄN PHÍ</button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
-  <!-- =========== CTA CUỐI =========== -->
-  <section class="final-cta">
+
+<section class="final-cta">
     <div class="container">
       <div class="final-cta-box reveal">
         <span class="section-eyebrow">Sẵn sàng đặt nón đồng phục?</span>
@@ -2346,8 +2927,8 @@ section{ padding: 56px 0; }
       </div>
     </div>
   </section>
-  <!-- =========== TAC GIA / NGUOI PHU TRACH NOI DUNG =========== -->
-  <section id="tac-gia" class="section-alt author-section">
+
+<section id="tac-gia" class="section-alt author-section">
     <div class="container">
       <div class="author-card reveal">
         <div class="author-card-media">
@@ -2369,8 +2950,6 @@ section{ padding: 56px 0; }
       </div>
     </div>
   </section>
-
-
 </main>
 
 <!-- =========== FOOTER =========== -->
@@ -2418,19 +2997,25 @@ section{ padding: 56px 0; }
         <ul>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <a href="tel:0925949595">0925 94 95 95 - 034 6868 047</a>
+            <span><a href="tel:0925949595">0925 94 95 95</a> - <a href="tel:0346868047">034 6868 047</a></span>
           </li>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <span>413/29A Lê Văn Quới, Bình Trị Đông, TP.HCM</span>
+            <span>
+              <strong>Văn phòng giao dịch:</strong> 413/36 Lê Văn Quới, P. Bình Trị Đông, TP.HCM
+              <a href="https://maps.app.goo.gl/Yp6642ynx6DLtQWb9" target="_blank" rel="noopener noreferrer" class="footer-map-link">Xem bản đồ</a>
+            </span>
           </li>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <span>413/36 Lê Văn Quới, Bình Trị Đông, TP.HCM</span>
+            <span>
+              <strong>Xưởng sản xuất:</strong> 413/29A Lê Văn Quới, P. Bình Trị Đông, TP.HCM
+              <a href="https://maps.app.goo.gl/GmkEAX8Hmi5226aT9" target="_blank" rel="noopener noreferrer" class="footer-map-link">Xem bản đồ</a>
+            </span>
           </li>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"></path><path d="m22 6-10 7L2 6"></path></svg>
-            <a href="mailto:lienhe.phoco@gmail.com">lienhe.phoco02@gmail.com</a>
+            <a href="mailto:lienhe.phoco@gmail.com">lienhe.phoco@gmail.com</a>
           </li>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
@@ -2446,17 +3031,106 @@ section{ padding: 56px 0; }
 </footer>
 
 <!-- Lightbox -->
-<div class="lightbox">
+<div class="lightbox" data-testid="hat-detail">
   <button class="lightbox-close" aria-label="Đóng">&times;</button>
   <button class="lightbox-nav lightbox-prev" aria-label="Ảnh trước">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
   </button>
-  <img src="" alt="">
+  <span class="lightbox-media"><img src="" alt=""></span>
   <button class="lightbox-nav lightbox-next" aria-label="Ảnh tiếp theo">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
   </button>
-  <div class="lightbox-caption"></div>
+  <div class="lightbox-caption">
+    <span class="lightbox-caption-text"></span>
+    <span class="lightbox-detail-code" data-testid="detail-code" hidden></span>
+    <div class="lightbox-actions">
+      <button type="button" class="lightbox-quote-btn" hidden>
+        Hỏi giá mẫu này
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+      <a href="https://zalo.me/0925949595" target="_blank" rel="noopener noreferrer" class="lightbox-zalo-btn" hidden>
+        Gửi mẫu này qua Zalo
+      </a>
+    </div>
+  </div>
 </div>
+
+<!-- Dialog: Yêu cầu báo giá nhanh từ ảnh mẫu nón trong lightbox -->
+<dialog class="quote-request" id="quote-request">
+  <button type="button" class="quote-request-close" aria-label="Đóng">&times;</button>
+  <div class="quote-request-media">
+    <img src="" alt="">
+    <div class="quote-request-media-fade"></div>
+    <div class="quote-request-media-tag">
+      <span class="quote-request-media-eyebrow">Mẫu nón đang chọn</span>
+      <span class="quote-request-media-name"></span>
+    </div>
+    <select id="qrd-need" class="sr-only" disabled></select>
+  </div>
+  <div class="quote-request-body">
+    <h3>Yêu Cầu Báo Giá</h3>
+    <p class="quote-request-hint">Soạn tin tại đây, rồi chọn gửi qua Zalo hoặc gửi thẳng qua form cho xưởng.</p>
+
+    <p class="quote-request-subhead">Thông tin đơn hàng</p>
+    <div class="form-group">
+      <label for="qrd-quantity">Số lượng (tối thiểu 10 chiếc) <span class="required">*</span></label>
+      <input type="text" id="qrd-quantity" placeholder="VD: 500" inputmode="numeric">
+      <span class="field-error"></span>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="qrd-date">Ngày cần nhận</label>
+        <input type="date" id="qrd-date">
+      </div>
+      <div class="form-group">
+        <label for="qrd-delivery">Nơi giao</label>
+        <input type="text" id="qrd-delivery" placeholder="VD: TP.HCM">
+      </div>
+    </div>
+
+    <p class="quote-request-subhead">Thông tin liên hệ</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="qrd-name">Tên liên hệ <span class="optional-hint">(tùy chọn)</span></label>
+        <input type="text" id="qrd-name" placeholder="Nguyễn Văn A (không bắt buộc)">
+        <span class="field-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="qrd-phone">Điện thoại <span class="required">*</span></label>
+        <input type="tel" id="qrd-phone" placeholder="09xx xxx xxx">
+        <span class="field-error"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="qrd-note">Yêu cầu thêm</label>
+      <textarea id="qrd-note" rows="2" placeholder="VD: cần thêu logo, đổi màu dây nón..."></textarea>
+    </div>
+
+  </div>
+  <div class="quote-request-footer">
+    <div class="quote-request-status" aria-live="polite"></div>
+    <div class="quote-request-actions">
+      <button type="button" class="btn btn-zalo quote-request-zalo">
+        <svg width="18" height="18" viewBox="0 0 60 60" aria-hidden="true"><text x="30" y="39" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="23" letter-spacing="-1" fill="currentColor">Zalo</text></svg>
+        Soạn &amp; Gửi Qua Zalo
+      </button>
+      <button type="button" class="btn btn-primary quote-request-submit">Gửi Yêu Cầu Qua Form</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Mục lục cuộn (scroll table-of-contents), kiểu ladipage.vn: số thứ tự + vạch,
+     tự sáng theo section đang xem, chỉ hiện trên màn hình rộng. -->
+<nav class="scroll-toc" aria-label="Mục lục cuộn trang">
+  <a href="#top" data-target="top"><span class="scroll-toc-num">01</span><span class="scroll-toc-bar"></span><span class="scroll-toc-label">Trang chủ</span></a>
+  <a href="#san-pham" data-target="san-pham"><span class="scroll-toc-num">02</span><span class="scroll-toc-bar"></span><span class="scroll-toc-label">Mẫu nón</span></a>
+  <a href="#thu-vien" data-target="thu-vien"><span class="scroll-toc-num">03</span><span class="scroll-toc-bar"></span><span class="scroll-toc-label">Hình ảnh thực tế</span></a>
+  <a href="#gia" data-target="gia"><span class="scroll-toc-num">04</span><span class="scroll-toc-bar"></span><span class="scroll-toc-label">Báo giá</span></a>
+  <a href="#quy-trinh" data-target="quy-trinh"><span class="scroll-toc-num">05</span><span class="scroll-toc-bar"></span><span class="scroll-toc-label">Quy trình</span></a>
+  <a href="#lien-he" data-target="lien-he"><span class="scroll-toc-num">06</span><span class="scroll-toc-bar"></span><span class="scroll-toc-label">Liên hệ</span></a>
+</nav>
 
 <!-- Contact FAB stack: Messenger / Zalo / Hotline, fixed, follows scroll -->
 <div class="fab-stack" aria-label="Liên hệ nhanh">
@@ -2465,7 +3139,7 @@ section{ padding: 56px 0; }
     <span class="fab-tooltip">Chat Messenger</span>
   </a>
   <a class="fab fab-zalo" href="https://zalo.me/0925949595" target="_blank" rel="noopener noreferrer" title="Chat Zalo 0925 94 95 95" aria-label="Chat qua Zalo">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <svg width="32" height="32" viewBox="0 0 60 60" aria-hidden="true"><text x="30" y="39" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="23" letter-spacing="-1" fill="currentColor">Zalo</text></svg>
     <span class="fab-tooltip">Chat Zalo</span>
   </a>
   <a class="fab fab-hotline" href="tel:0925949595" title="Gọi hotline 0925 94 95 95" aria-label="Gọi hotline 0925 94 95 95">
