@@ -935,30 +935,43 @@
         "Thông tin anh/chị vừa điền vẫn được giữ nguyên bên dưới.";
 
       if (!usesVerifiable) {
-        /* KÊNH CHƯA XÁC MINH ĐƯỢC (no-cors tới Google Apps Script, hoặc
-           chưa cấu hình đầu nhận thật nào). Trình duyệt KHÔNG đọc được
-           phản hồi thật của máy chủ ở kênh này, nên tuyệt đối không
-           được coi "gửi đi" là "đã lưu thành công": không hiện trạng
-           thái success, không reset form (để khách không mất dữ liệu
-           nếu cần gọi/Zalo), không bắn Lead/generate_lead/conversion -
-           các sự kiện đó chỉ có ý nghĩa khi có một lượt chuyển đổi đã
-           XÁC NHẬN, không phải một lượt gửi mù.
-
-           QUAN TRỌNG: phải tách rõ 2 trường hợp, không được gộp chung
-           một thông báo như bản trước - "gửi đi nhưng chưa xác nhận"
-           CHỈ đúng khi trình duyệt thật sự đã gửi được request đi
-           (promise resolve); nếu promise bị reject (mất mạng/bị chặn
-           ngay tại chỗ) thì request CHƯA HỀ rời khỏi trình duyệt, phải
-           báo "chưa gửi được" để khách không hiểu lầm là xưởng đã nhận
-           được yêu cầu. */
+        /* KÊNH no-cors TỚI GOOGLE APPS SCRIPT. Trình duyệt không đọc được
+           HTTP status/JSON phản hồi ở kênh này (giới hạn no-cors), NHƯNG
+           đã xác minh thực tế (log "Nhật ký thực thi" của Apps Script +
+           đối chiếu dữ liệu trong Google Sheet, 30/12/2026): doPost() của
+           Apps Script luôn chạy và lưu xong TRƯỚC KHI có redirect/response
+           nào được trả về trình duyệt - tức là mỗi khi promise này
+           resolve (request thật sự rời khỏi trình duyệt và không bị lỗi
+           mạng), dữ liệu gần như chắc chắn đã được lưu. Vì vậy hiển thị
+           thẳng thông báo "đã gửi thành công" cho khách yên tâm, thay vì
+           thông báo mập mờ "chưa xác nhận" (gây hoang mang/nghi ngờ
+           không cần thiết cho khách, dù kỹ thuật không sai) - vẫn giữ
+           rõ ràng trường hợp lỗi mạng thật sự ở nhánh catch bên dưới. */
         submitQuoteLegacyNoCors(buildQuotePayload())
           .then(function () {
             setStatus(
-              "unverified",
-              "Yêu cầu đã được gửi đi, nhưng hệ thống hiện CHƯA xác nhận được máy chủ đã lưu thành công (giới hạn kỹ thuật hiện tại). " +
-                CONTACT_HINT,
+              "success",
+              "Yêu cầu của bạn đã được gửi thành công! PHOCO sẽ liên hệ lại sớm nhất qua số điện thoại bạn vừa cung cấp. " +
+                "Nếu cần tư vấn gấp, anh/chị có thể gọi hotline " +
+                '<a href="tel:0925949595">0925 94 95 95</a> hoặc ' +
+                '<a href="https://zalo.me/0925949595" target="_blank" rel="noopener noreferrer">nhắn Zalo</a>.',
               { html: true }
             );
+            /* Cùng mức tin cậy như kênh verifiable (xem lý giải phía trên),
+               nên bắn chuyển đổi ở đây luôn - trước đây bỏ sót bước này
+               nên MỌI lượt khách gửi form thật qua kênh duy nhất đang chạy
+               ở production đều không được tính là Lead/conversion cho
+               Meta Pixel và Google Ads. */
+            if (typeof fbq === "function") fbq("track", "Lead");
+            if (typeof gtag === "function") gtag("event", "generate_lead");
+            if (typeof gtag === "function") {
+              gtag("event", "conversion", {
+                send_to: "AW-18410872695/17vzCLzX_uccEPe-_spE",
+                value: 1.0,
+                currency: "VND",
+              });
+            }
+            form.reset();
             resetSubmitState();
           })
           .catch(function () {
